@@ -195,8 +195,8 @@ aggravé par l'absence d'alertes ; chaque « pourquoi » converge vers le manque
 
 | Leçon                                                                                                        | Type d'artefact    | Artefact lié                                                                                                                                      |
 | ------------------------------------------------------------------------------------------------------------ | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ContinuousArchivingFailing` de CNPG est silencieuse sans alerte explicite                                   | Règle d'alerte     | À définir, fait partie du méta-motif `observability-gap` (voir [Index des incidents](/chezmoidotsh/arcane/wiki/incidents/Index-des-Incidents))                                     |
-| Un basculement CNPG laisse `serverName/` rempli sur S3 ; le prochain redémarrage bloque l'archivage          | Étape de procédure | [Procédure](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein) (section de nettoyage S3 post-basculement à ajouter) |
+| `ContinuousArchivingFailing` de CNPG est silencieuse sans alerte explicite                                   | Règle d'alerte     | À définir, fait partie du méta-motif `observability-gap` (voir [Index des incidents](/chezmoidotsh/arcane/wiki/Index-des-Incidents))                                     |
+| Un basculement CNPG laisse `serverName/` rempli sur S3 ; le prochain redémarrage bloque l'archivage          | Étape de procédure | [Procédure](/chezmoidotsh/arcane/wiki/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein) (section de nettoyage S3 post-basculement à ajouter) |
 | Les clusters de homelab sans besoin de PITR utilisent `isWALArchiver: false` et des sauvegardes quotidiennes | ADR / motif        | ADR à définir sur le profil opérationnel CNPG (PITR ou sauvegardes quotidiennes seules)                                                           |
 | La capacité du PVC WAL est un mode de défaillance silencieux                                                 | Règle d'alerte     | À définir, même méta-motif `observability-gap`                                                                                                    |
 | L'absence du client MinIO (`mc`) ralentit la réponse à l'incident                                            | Outillage          | `.mise.toml` (`lungmen.akn` ou global)                                                                                                            |
@@ -296,9 +296,9 @@ aggravé par l'absence d'alertes ; chaque « pourquoi » converge vers le manque
 
 ## Pour aller plus loin
 
-- [Rétablir un cluster CNPG au WAL plein](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein)
+- [Rétablir un cluster CNPG au WAL plein](/chezmoidotsh/arcane/wiki/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein)
   : la procédure née de cet incident, de l'agrandissement du PVC au déplacement du dossier S3.
-- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet)
+- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet)
   : reconstruction d'un cluster depuis une sauvegarde.
 - [Skill cnpg-troubleshoot](https://github.com/chezmoidotsh/arcane/blob/main/.agents/skills/cnpg-troubleshoot/SKILL.md) : diagnostic d'un cluster CNPG dégradé et
   routage vers la procédure.

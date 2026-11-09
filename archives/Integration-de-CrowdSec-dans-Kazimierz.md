@@ -30,7 +30,7 @@ L'état du dépôt confirme l'abandon (vérifié le 2026-10-11). Aucune occurren
 n'existe sous `projects/kazimierz.akn/`, ni dans la configuration NixOS (`src/infrastructure/nixos/`) ni dans les stacks
 Pulumi. Le répertoire `src/infrastructure/` ne contient que `nixos` et `pulumi` : le rôle Ansible `pangolin` cité dans
 l'ancien texte n'existe plus, la configuration de `kazimierz.akn` ayant migré d'Ansible vers NixOS
-([ADR-016](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz)). La seule mention restante dans
+([ADR-016](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz)). La seule mention restante dans
 `docs/decisions/` est une ligne de l'historique de l'ADR-008 (« CrowdSec addition »), qui relate l'ajout passé.
 
 La raison de l'abandon (faux positifs du bouncer partagé) provient de l'en-tête de l'ancien document ; aucune autre
@@ -45,6 +45,6 @@ Le texte d'origine, en anglais, est figé à
 
 ## Pour aller plus loin
 
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/guides/Initialiser-Kazimierz) : la mise en place actuelle de `kazimierz.akn`.
-- [ADR-016 Kazimierz NixOS plutôt qu'Ansible](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : la
+- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : la mise en place actuelle de `kazimierz.akn`.
+- [ADR-016 Kazimierz NixOS plutôt qu'Ansible](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : la
   décision qui a remplacé la configuration Ansible.

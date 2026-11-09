@@ -2,9 +2,9 @@
 
 Cette procédure rétablit un cluster CloudNative-PG dont le PVC WAL a atteint 100 % de sa capacité, ce qui empêche CNPG
 de démarrer postgres (`Not enough disk space`) : elle agrandit les PVC WAL pour que postgres puisse repartir. Elle
-découle de l'incident [CNPG WAL PVC saturation](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured).
+découle de l'incident [CNPG WAL PVC saturation](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured).
 Quand la saturation vient d'un archivage WAL bloqué par `Expected empty archive`, elle se prolonge par
-[DB-20260530-01](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-01-Corriger-l-Erreur-Expected-Empty-Archive-de-barman-cloud), qui traite la cause.
+[DB-20260530-01](/chezmoidotsh/arcane/wiki/DB-20260530-01-Corriger-l-Erreur-Expected-Empty-Archive-de-barman-cloud), qui traite la cause.
 
 > [!WARNING]\
 > Procédure vérifiée contre le dépôt le 2026-10-11 ; ses commandes n'ont pas été rejouées sur un cluster. Le dépôt ne
@@ -129,7 +129,7 @@ kubectl --context $CLUSTER_CONTEXT get pods -n $NAMESPACE -w | grep $CLUSTER_NAM
 
 Si la condition `ContinuousArchivingFailing` relevée à l'étape 1 mentionne `Expected empty archive`, ou si les WAL
 recommencent à s'accumuler, enchaîner avec
-[DB-20260530-01](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-01-Corriger-l-Erreur-Expected-Empty-Archive-de-barman-cloud).
+[DB-20260530-01](/chezmoidotsh/arcane/wiki/DB-20260530-01-Corriger-l-Erreur-Expected-Empty-Archive-de-barman-cloud).
 
 ## Vérifications rapides
 
@@ -172,11 +172,11 @@ ne casse rien.
 
 ## Pour aller plus loin
 
-- [DB-20260530-01](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-01-Corriger-l-Erreur-Expected-Empty-Archive-de-barman-cloud) : corriger l'archivage
+- [DB-20260530-01](/chezmoidotsh/arcane/wiki/DB-20260530-01-Corriger-l-Erreur-Expected-Empty-Archive-de-barman-cloud) : corriger l'archivage
   WAL bloqué par `Expected empty archive`, cause la plus fréquente de l'accumulation de WAL.
-- [Incident CNPG WAL PVC saturation](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured) : l'incident
+- [Incident CNPG WAL PVC saturation](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured) : l'incident
   d'origine, avec la chronologie et l'analyse de cause racine.
-- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : reconstruction
+- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : reconstruction
   d'un cluster depuis une sauvegarde, si le rétablissement échoue.
 - [Skill cnpg-troubleshoot](https://github.com/chezmoidotsh/arcane/blob/main/.agents/skills/cnpg-troubleshoot/SKILL.md) : diagnostic d'un cluster CNPG dégradé
   et routage vers cette procédure.

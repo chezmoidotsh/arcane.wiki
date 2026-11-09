@@ -16,7 +16,7 @@ template-version: "2.0.0"
 ## Contexte et problème
 
 Après la mise en place de la topologie des montages de secrets OpenBao
-([ADR-002](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao)), il faut établir une organisation des chemins et des conventions
+([ADR-002](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao)), il faut établir une organisation des chemins et des conventions
 de nommage cohérentes à l'intérieur de chaque montage. Sans conventions standardisées, la gestion des secrets devient
 chaotique, la découverte difficile et la charge opérationnelle augmente de façon significative.
 
@@ -241,7 +241,7 @@ projet des autres.
 
 > [!NOTE]\
 > Note du 2026-10-11 : les exemples `amiya.akn/...` et la gestion par Crossplane sont historiques. Crossplane a été
-> remplacé par Pulumi ([ADR-015](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi)) et aucune ressource Crossplane n'existe plus
+> remplacé par Pulumi ([ADR-015](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi)) et aucune ressource Crossplane n'existe plus
 > dans `projects/*/src`. La convention `/shared/third-parties/{provider}/{service}/{cluster}/{app-or-purpose}` reste
 > appliquée, avec Pulumi comme producteur : `projects/lungmen.akn/src/infrastructure/pulumi/stack/cert-manager.ts` écrit
 > `third-parties/cloudflare/iam/lungmen.akn/cert-manager-rw` dans le montage `shared`, lu par
@@ -395,7 +395,7 @@ Contrôle du 2026-10-11 contre le dépôt (aucun accès aux clusters ni à OpenB
 - _2025-08-30_ : **FIX** : remplacement de l'exemple de la convention de chemin du compte Let's Encrypt
   (`/shared/third-parties/letsencrypt/certificate-authority/account`) par
   `/shared/certificates/certificate-authorities/letsencrypt/account`. Le premier exemple est invalide au regard de la
-  politique par défaut définie dans l'[ADR-004](/chezmoidotsh/arcane/wiki/decisions/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao).
+  politique par défaut définie dans l'[ADR-004](/chezmoidotsh/arcane/wiki/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao).
 - _2025-08-17_ : **FEATURE** : ajout d'un exemple de convention de chemin pour le compte Let's Encrypt
   `/shared/third-parties/letsencrypt/certificate-authority/account`, pour les identifiants du compte ACME utilisés par
   cert-manager.
@@ -414,11 +414,11 @@ Contrôle du 2026-10-11 contre le dépôt (aucun accès aux clusters ni à OpenB
 
 ## Pour aller plus loin
 
-- [ADR-002 Topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao) : la topologie des montages dont cet
+- [ADR-002 Topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao) : la topologie des montages dont cet
   ADR détaille l'organisation interne.
-- [ADR-004 Conventions de nommage des politiques OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) :
+- [ADR-004 Conventions de nommage des politiques OpenBao](/chezmoidotsh/arcane/wiki/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) :
   les politiques qui s'appliquent à ces chemins.
-- [ADR-015 Migrer Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi) : le remplacement de Crossplane par
+- [ADR-015 Migrer Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi) : le remplacement de Crossplane par
   Pulumi pour les secrets tiers.
 - [Structure des espaces de noms Vault](https://developer.hashicorp.com/vault/tutorials/enterprise/namespace-structure)
   : bonnes pratiques de structure des chemins HashiCorp Vault.

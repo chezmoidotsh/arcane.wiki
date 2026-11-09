@@ -560,4 +560,4 @@ date de cette page ; les noms viennent de l'arborescence et de la barre latéral
 ## Pour aller plus loin
 
 - [Skill documentation-writer](https://github.com/chezmoidotsh/arcane/blob/main/.agents/skills/documentation-writer/SKILL.md)
-- [Archive MIGR-20260729-00 Migrer Amiya vers Rhodes](/chezmoidotsh/arcane/wiki/archives/MIGR-20260729-00-Migrer-Amiya-vers-Rhodes)
+- [Archive MIGR-20260729-00 Migrer Amiya vers Rhodes](/chezmoidotsh/arcane/wiki/MIGR-20260729-00-Migrer-Amiya-vers-Rhodes)

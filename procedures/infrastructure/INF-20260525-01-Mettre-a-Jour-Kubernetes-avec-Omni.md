@@ -19,7 +19,7 @@ Omni réalise la mise à jour.
   (par exemple `v1.37.1`, valeur présente dans `rhodes.clustertemplate.yaml` et `lungmen.clustertemplate.yaml` à la date
   de rédaction). Aucune commande `talosctl upgrade-k8s` ni `kubectl` ne modifie la version.
 - **`cluster template sync`, jamais `omnictl apply`** : `apply` ne sait pas lire le format des templates. Le détail est
-  dans [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni).
+  dans [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni).
 - **Un seul cluster par synchronisation** : toujours pointer `-f` vers le fichier du cluster, pas vers un répertoire,
   car `sync` crée, modifie et supprime les ressources pour que l'état d'Omni corresponde aux templates lus.
 - **Les patches vivent dans le template** : les feature gates sont déclarés dans les patches `machine-common`
@@ -40,7 +40,7 @@ Les accès suivants sont également nécessaires :
   commencer ;
 - version de Talos compatible avec la version cible de Kubernetes, selon la
   [matrice de support de Talos](https://www.talos.dev/v1.14/introduction/support-matrix/). Si Talos doit d'abord être
-  mis à jour, suivre [Mettre à jour Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) avant cette
+  mis à jour, suivre [Mettre à jour Talos avec Omni](/chezmoidotsh/arcane/wiki/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) avant cette
   procédure.
 
 > [!IMPORTANT]\
@@ -79,7 +79,7 @@ KUBECONFIG=/tmp/$CLUSTER_NAME-kubeconfig kubectl get nodes -o wide
 # → tous les nœuds Ready, colonne VERSION identique à la version du template
 ```
 
-Même kubeconfig de service account que dans [INF-20260525-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) : il
+Même kubeconfig de service account que dans [INF-20260525-00](/chezmoidotsh/arcane/wiki/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) : il
 évite la connexion OIDC interactive, son jeton vaut 8760 h par défaut et le fichier de `/tmp` est à supprimer une fois
 la mise à jour terminée.
 
@@ -155,7 +155,7 @@ loin. Le script `omni:drift:check --templates` fait la même comparaison pour to
 
 Fusionner le changement sur `main` par pull request, puis appliquer le template. Vérifier que les URL épinglées par SHA
 du template (CNI, `extraManifests`) restent joignables sur `main` ; sinon réépingler d'abord le SHA (section « Problèmes
-connus » de [OMNI-20260721-00](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni)).
+connus » de [OMNI-20260721-00](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni)).
 
 ```sh
 # Prévisualiser sans rien modifier
@@ -252,7 +252,7 @@ Les voies de reprise établies sont les suivantes :
   valider, puis relancer `omnictl cluster template sync -f $TEMPLATE_FILE`. La reprise d'une mise à jour interrompue par
   ce moyen est à confirmer sur Omni. La correction par `talosctl patch machineconfig`, qui ne supprime jamais de clé,
   est inefficace et ne doit pas être tentée : voir
-  [l'incident](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen).
+  [l'incident](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen).
 - **Cluster irrécupérable** : restaurer depuis la sauvegarde etcd. La procédure de restauration n'est pas documentée
   dans le dépôt : se reporter à la
   [documentation d'Omni](https://docs.siderolabs.com/omni/cluster-management/upgrading-clusters).
@@ -267,17 +267,17 @@ Les voies de reprise établies sont les suivantes :
   Les commandes n'ont pas été rejouées sur Omni ni sur les clusters.
 - _2026-05-26_ : Ajout du contrôle préalable des feature gates (étape 1) et de l'avertissement sur la fusion stratégique
   (étape 5), à la suite de l'incident
-  [Kubernetes 1.35 : feature gate retiré](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen).
+  [Kubernetes 1.35 : feature gate retiré](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen).
 - _2026-05-25_ : Utilisation de `--context` à la place de `--nodes` ; départ de la version 1.34.
 - _2026-05-25_ : Création initiale.
 
 ## Pour aller plus loin
 
-- [Mettre à jour Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) : mise à jour de Talos, à faire
+- [Mettre à jour Talos avec Omni](/chezmoidotsh/arcane/wiki/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) : mise à jour de Talos, à faire
   d'abord si la version cible de Kubernetes l'exige.
-- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : format des
+- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : format des
   templates, validation et application avec `omnictl`.
-- [Incident Kubernetes 1.35 : feature gate retiré](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen)
+- [Incident Kubernetes 1.35 : feature gate retiré](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen)
   : l'incident à l'origine du contrôle de l'étape 2.
 - [Upgrading Clusters (documentation d'Omni, consultée le 2026-10-11)](https://docs.siderolabs.com/omni/cluster-management/upgrading-clusters)
   : déroulement d'une mise à jour et résolution d'une mise à jour bloquée.

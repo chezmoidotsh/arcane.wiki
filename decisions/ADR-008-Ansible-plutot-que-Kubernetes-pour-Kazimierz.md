@@ -11,7 +11,7 @@ template-version: "2.0.0"
 # ADR-008 Ansible plutôt que Kubernetes pour Kazimierz
 
 > [!CAUTION]\
-> **Supplanté par l'[ADR-016](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) (2026-10-10).** `kazimierz.akn` tourne
+> **Supplanté par l'[ADR-016](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) (2026-10-10).** `kazimierz.akn` tourne
 > entièrement sous NixOS : `projects/kazimierz.akn/src/infrastructure/` ne contient plus que `nixos/` et `pulumi/`, et le
 > playbook `src/infrastructure/ansible/site.yml` cité plus bas n'existe plus. L'ADR-016 ne supplante formellement que le
 > choix de gestion de configuration, et la décision de ne pas utiliser Kubernetes n'a pas été remise en cause. Les
@@ -424,7 +424,7 @@ le retour arrière est complexe. À réexaminer une fois les instances supervis�
   `projects/kazimierz.akn/src/infrastructure/` ne contient plus que `nixos/` et `pulumi/`. Décision, options,
   chronologie et dates d'origine inchangées.
 - _2026-10-10_ : **DEPRECATION** : Le choix de gestion de configuration (Ansible + Docker Compose) est supplanté par
-  l'[ADR-016](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) (NixOS via `nixos-anywhere` et `sops-nix`) ; le code
+  l'[ADR-016](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) (NixOS via `nixos-anywhere` et `sops-nix`) ; le code
   Ansible a été supprimé. Statut conservé à `implemented` : la décision Kubernetes contre VPS reste valable. Les
   passages sur Ansible et le lien vers l'ancien README Ansible de `kazimierz` (désormais supprimé, voir l'historique
   Git) sont conservés comme historique.
@@ -445,16 +445,16 @@ le retour arrière est complexe. À réexaminer une fois les instances supervis�
 
 ## Pour aller plus loin
 
-- [ADR-016 NixOS plutôt qu'Ansible pour Kazimierz](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : l'ADR qui
+- [ADR-016 NixOS plutôt qu'Ansible pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : l'ADR qui
   supplante le choix de gestion de configuration de cette décision.
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/guides/Initialiser-Kazimierz) : la mise en place actuelle du serveur, sous NixOS.
-- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton) : l'hôte OCI de référence dont le modèle NixOS a été
+- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : la mise en place actuelle du serveur, sous NixOS.
+- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton) : l'hôte OCI de référence dont le modèle NixOS a été
   repris.
-- [Archive : migration de Kazimierz vers NixOS](/chezmoidotsh/arcane/wiki/archives/Migration-de-Kazimierz-vers-NixOS) : le compte rendu de
+- [Archive : migration de Kazimierz vers NixOS](/chezmoidotsh/arcane/wiki/Migration-de-Kazimierz-vers-NixOS) : le compte rendu de
   la bascule d'Ansible vers NixOS.
-- [Archive : réflexion sur le déploiement Kubernetes de Kazimierz](/chezmoidotsh/arcane/wiki/archives/Reflexion-sur-le-Deploiement-Kubernetes-de-Kazimierz)
+- [Archive : réflexion sur le déploiement Kubernetes de Kazimierz](/chezmoidotsh/arcane/wiki/Reflexion-sur-le-Deploiement-Kubernetes-de-Kazimierz)
   : les tentatives Kubernetes qui ont précédé cette décision.
-- [Archive : intégration de CrowdSec dans Kazimierz](/chezmoidotsh/arcane/wiki/archives/Integration-de-CrowdSec-dans-Kazimierz) :
+- [Archive : intégration de CrowdSec dans Kazimierz](/chezmoidotsh/arcane/wiki/Integration-de-CrowdSec-dans-Kazimierz) :
   l'intégration de CrowdSec évoquée parmi les itérations.
 - [Documentation de Pangolin](https://github.com/fosrl/pangolin) : le projet amont et son déploiement officiel par
   Docker Compose.

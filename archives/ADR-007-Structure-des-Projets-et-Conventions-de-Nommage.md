@@ -38,8 +38,8 @@ Proxmox CSI et Envoy Gateway à la Gateway Cilium.
 
 Aucune page ne remplace le document en entier. Les conventions vivent dans le code de `projects/` ; la structure du dépôt
 est décrite dans [AGENTS.md](https://github.com/chezmoidotsh/arcane/blob/main/AGENTS.md), les labels de version et les datasources dans
-[la référence Renovate](/chezmoidotsh/arcane/wiki/reference/Renovate-Reference), et les manifestes pré-rendus de `dist/` dans
-[l'ADR-011](/chezmoidotsh/arcane/wiki/decisions/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git).
+[la référence Renovate](/chezmoidotsh/arcane/wiki/Renovate-Reference), et les manifestes pré-rendus de `dist/` dans
+[l'ADR-011](/chezmoidotsh/arcane/wiki/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git).
 
 ## Texte intégral
 
@@ -49,9 +49,9 @@ l'historique de la pull request 1321.
 
 ## Pour aller plus loin
 
-- [Référence Renovate](/chezmoidotsh/arcane/wiki/reference/Renovate-Reference) : les datasources et les labels de version qui complétaient cet
+- [Référence Renovate](/chezmoidotsh/arcane/wiki/Renovate-Reference) : les datasources et les labels de version qui complétaient cet
   ADR.
-- [ADR-011 Pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/decisions/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git) : le motif des manifestes
+- [ADR-011 Pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git) : le motif des manifestes
   pré-rendus de `dist/`.
-- [ADR-015 Migrer Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi) : le remplacement de
+- [ADR-015 Migrer Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi) : le remplacement de
   Crossplane cité par l'ADR archivé.

@@ -1,7 +1,7 @@
 # Renovate Reference
 
 Configuration des mises à jour automatiques de dépendances : fichier de configuration, règles de regroupement, et ce qui
-a été retiré au profit d'[Oripathy](/chezmoidotsh/arcane/wiki/reference/Oripathy-Reference).
+a été retiré au profit d'[Oripathy](/chezmoidotsh/arcane/wiki/Oripathy-Reference).
 
 > [!WARNING]\
 > Vérifiée contre le dépôt le 2026-10-21 ; l'état de l'application Renovate côté GitHub n'a pas été revérifié.
@@ -17,7 +17,7 @@ reworked to avoid some annoying auto-upgrades ».
 | Renovate ouvre-t-il des PR depuis cette config ?    | Non, tant que `enabled` vaut `false`                                                                                                                            |
 | L'application GitHub Renovate est-elle installée ?  | Non établi par le dépôt (aucun workflow ne la lance ; elle s'exécute côté GitHub)                                                                               |
 | Un autre mécanisme met-il les dépendances à jour ?  | Oripathy signale quoi mettre à jour, la mise à jour reste manuelle ; ni `.github/dependabot.yml`, ni workflow de mise à jour, ni tâche `mise` ou `package.json` |
-| Les annotations `# renovate:` sont-elles retirées ? | Oui, de tout le dépôt ; remplacées par `# oripathy:` (voir [Oripathy Reference](/chezmoidotsh/arcane/wiki/reference/Oripathy-Reference))                                                         |
+| Les annotations `# renovate:` sont-elles retirées ? | Oui, de tout le dépôt ; remplacées par `# oripathy:` (voir [Oripathy Reference](/chezmoidotsh/arcane/wiki/Oripathy-Reference))                                                         |
 
 Conséquence : les versions du dépôt (images, charts Helm, binaires Nix) sont aujourd'hui mises à jour à la main.
 Oripathy indique quel composant mettre à jour ; la configuration ci-dessous ne garde que `extends` et les deux
@@ -36,7 +36,7 @@ Oripathy indique quel composant mettre à jour ; la configuration ci-dessous ne 
 | Contenu des presets | Non vérifié : ils vivent dans un autre dépôt (`chezmoidotsh/renovate-config`)                                                                       |
 
 Le preset `:gitmoji` est hérité tel quel. Le dépôt n'utilise plus Gitmoji depuis
-[ADR-010](/chezmoidotsh/arcane/wiki/decisions/ADR-010-Remplacer-Gitmoji-par-des-Symboles-de-Type-de-Commit) : les commits suivent le format
+[ADR-010](/chezmoidotsh/arcane/wiki/ADR-010-Remplacer-Gitmoji-par-des-Symboles-de-Type-de-Commit) : les commits suivent le format
 `type[scope]: Subject`, avec le scope `deps` pour les dépendances (`^[deps]: cert-manager to v1.16.0`). Le format réel
 des messages que Renovate produirait n'est pas vérifiable depuis ce dépôt ; l'ancien exemple de PR
 (`:arrow_up:(deps): ...`) est retiré faute de preuve.
@@ -45,7 +45,7 @@ des messages que Renovate produirait n'est pas vérifiable depuis ce dépôt ; l
 
 Les commentaires `# renovate:` ont été retirés de tout le dépôt, et le bloc `regexManagers` de `renovate.json5` avec
 eux. Les versions à suivre sont désormais déclarées par des annotations `# oripathy:`, lues par l'inventaire décrit dans
-[Oripathy Reference](/chezmoidotsh/arcane/wiki/reference/Oripathy-Reference) : Oripathy remplace le flux piloté par commentaires pour trouver quoi mettre
+[Oripathy Reference](/chezmoidotsh/arcane/wiki/Oripathy-Reference) : Oripathy remplace le flux piloté par commentaires pour trouver quoi mettre
 à jour.
 
 Si Renovate est réactivé, son manager Kustomize natif (pas les anciens `regexManagers`) peut lire les entrées `images:`
@@ -76,7 +76,7 @@ Renovate.
 | Symptôme                          | Vérification                                                                         |
 | --------------------------------- | ------------------------------------------------------------------------------------ |
 | Aucune PR de mise à jour          | Vérifier d'abord que `"enabled": false` a été retiré de `renovate.json5`             |
-| Version non signalée par Oripathy | Voir [Oripathy Reference](/chezmoidotsh/arcane/wiki/reference/Oripathy-Reference#lire-un-échec-de-la-ci) (annotation) |
+| Version non signalée par Oripathy | Voir [Oripathy Reference](/chezmoidotsh/arcane/wiki/Oripathy-Reference#lire-un-échec-de-la-ci) (annotation) |
 
 ## Historique
 
@@ -91,9 +91,9 @@ Renovate.
 ## Pour aller plus loin
 
 - [`renovate.json5`](../../renovate.json5) : la configuration locale.
-- [Oripathy Reference](/chezmoidotsh/arcane/wiki/reference/Oripathy-Reference) : les annotations `# oripathy:` qui remplacent `# renovate:`.
-- [ADR-007 Structure des projets et conventions de nommage](/chezmoidotsh/arcane/wiki/archives/ADR-007-Structure-des-Projets-et-Conventions-de-Nommage)
+- [Oripathy Reference](/chezmoidotsh/arcane/wiki/Oripathy-Reference) : les annotations `# oripathy:` qui remplacent `# renovate:`.
+- [ADR-007 Structure des projets et conventions de nommage](/chezmoidotsh/arcane/wiki/ADR-007-Structure-des-Projets-et-Conventions-de-Nommage)
   : la convention de labels de version et d'annotations.
-- [ADR-010 Remplacer Gitmoji par des symboles de type de commit](/chezmoidotsh/arcane/wiki/decisions/ADR-010-Remplacer-Gitmoji-par-des-Symboles-de-Type-de-Commit)
+- [ADR-010 Remplacer Gitmoji par des symboles de type de commit](/chezmoidotsh/arcane/wiki/ADR-010-Remplacer-Gitmoji-par-des-Symboles-de-Type-de-Commit)
   : le format de commit en vigueur.
 - [Documentation Renovate](https://docs.renovatebot.com/) : référence amont des managers et des règles de paquets.

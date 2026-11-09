@@ -73,7 +73,7 @@ sens, si bien qu'aucune classification `ctstate`, valide ou invalide, ne peut pl
 gère que les chaînes `PVEFW-*` de la table `filter` et les règles de zone CT de `raw`) : une règle `NOTRACK` ajoutée à
 la main n'est pas écrasée par un rechargement du pare-feu.
 
-La portée est `10.0.0.64/26`, soit tout le bloc que [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) réserve aux pools LB
+La portée est `10.0.0.64/26`, soit tout le bloc que [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) réserve aux pools LB
 Cilium (8 clusters × /29, une tranche chacun), et non le `/29` d'un seul cluster. Cela couvre tous les clusters qui
 exposent une Gateway externe aujourd'hui comme à l'avenir, sans modification lors de l'ajout d'un cluster. Les règles
 équivalentes, en commandes directes :
@@ -102,9 +102,9 @@ Les accès suivants sont également nécessaires :
 - droits root sur l'hôte : l'inventaire se connecte directement en `root` (`ansible_user: root`), sans élévation côté
   Ansible.
 
-Le SDN doit être configuré au préalable ([Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox)).
+Le SDN doit être configuré au préalable ([Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox)).
 Cette procédure est aussi à rejouer après toute reconstruction ou réinstallation de `pve-01` (voir
-[ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab) pour la configuration réseau de
+[ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab) pour la configuration réseau de
 l'hôte).
 
 ## Entrées requises
@@ -216,7 +216,7 @@ chaque chemin de rechargement légitime (`ifreload -a`, démarrage).
 
 ### Bloc de pools LB agrandi
 
-Si le bloc des pools LB dépasse un jour `10.0.0.64/26` (voir [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference)), mettre à jour
+Si le bloc des pools LB dépasse un jour `10.0.0.64/26` (voir [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference)), mettre à jour
 le CIDR `POOL` du hook en conséquence. Aucune autre modification par cluster n'est nécessaire : le bloc est partagé par
 les 8 tranches de cluster par conception.
 
@@ -224,14 +224,14 @@ les 8 tranches de cluster par conception.
 
 `/etc/network/if-up.d/` est sur le disque local, pas dans `/etc/pve/` (le magasin de configuration répliqué du cluster,
 où vivent `cluster.fw` et consorts). Lorsqu'un second nœud Proxmox rejoindra le cluster (voir la migration `vxlan`
-d'[ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)), ajouter l'hôte au groupe
+d'[ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)), ajouter l'hôte au groupe
 d'inventaire `pve` et relancer le playbook : il n'apparaît pas automatiquement.
 
 ### SNAT non actif sur talosnet à la date de la découverte
 
 Lors de l'investigation initiale (2026-07-30), le SNAT n'était pas actif sur `talosnet`, bien que
 `projects/chezmoi.sh/src/infrastructure/pulumi/stack/proxmox/sdn.ts` déclare `snat: true` et que
-[Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox) le décrive comme obligatoire :
+[Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox) le décrive comme obligatoire :
 `pvesh get /cluster/sdn/vnets/talosnet/subnets` ne montrait aucune clé `snat` et `iptables -t nat -L POSTROUTING` était
 vide. Cet écart entre état déclaré et état réel est distinct du sujet de cette procédure, qui ne le corrige pas ; il
 n'avait pas encore fait l'objet d'une issue. Cet état n'a pas été revérifié sur l'hôte pour cette migration.
@@ -256,11 +256,11 @@ n'avait pas encore fait l'objet d'une issue. Cet état n'a pas été revérifié
 
 ## Pour aller plus loin
 
-- [ADR-014 — Topologie réseau du homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [ADR-014 — Topologie réseau du homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : la décision de design à deux interfaces et l'entrée d'évolution du 2026-07-30 qui décrit ce correctif.
-- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox) : la procédure de mise en place du SDN,
+- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox) : la procédure de mise en place du SDN,
   préalable à celle-ci.
-- [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) : le plan d'adressage, dont le bloc `10.0.0.64/26` des pools LB Cilium.
+- [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) : le plan d'adressage, dont le bloc `10.0.0.64/26` des pools LB Cilium.
 - [cilium/cilium#40521](https://github.com/cilium/cilium/issues/40521) et
   [cilium/cilium#43819](https://github.com/cilium/cilium/issues/43819) : l'annonce L2 ne pilote pas le routage des
   réponses, et le même mode de défaillance signalé pour Gateway API.

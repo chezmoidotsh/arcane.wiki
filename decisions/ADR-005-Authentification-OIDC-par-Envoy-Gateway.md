@@ -21,7 +21,7 @@ template-version: "2.0.0"
 > Authelia — Pocket-Id is the SSO »). Le cluster `amiya.akn` cité plus bas n'existe plus dans `projects/`. Aucun filtre
 > OIDC n'est posé au niveau de la passerelle : chaque application authentifie elle-même ses utilisateurs. Aucun ADR de
 > remplacement n'existe à ce jour. Le texte ci-dessous est conservé tel que décidé. Voir
-> [l'archive de la procédure associée](/chezmoidotsh/arcane/wiki/archives/SEC-20250808-00-Ajouter-une-SecurityPolicy-OIDC-sur-une-HTTPRoute).
+> [l'archive de la procédure associée](/chezmoidotsh/arcane/wiki/SEC-20250808-00-Ajouter-une-SecurityPolicy-OIDC-sur-une-HTTPRoute).
 
 ## Contexte et problème
 
@@ -249,13 +249,13 @@ de sécurité. Cette décision reste proposée jusqu'à ce que les critères de 
 
 ## Pour aller plus loin
 
-- [ADR-001 Gestion centralisée des secrets](/chezmoidotsh/arcane/wiki/decisions/ADR-001-Gestion-Centralisee-des-Secrets) : la gestion centralisée des
+- [ADR-001 Gestion centralisée des secrets](/chezmoidotsh/arcane/wiki/ADR-001-Gestion-Centralisee-des-Secrets) : la gestion centralisée des
   secrets dans OpenBao.
-- [ADR-003 Conventions de nommage des chemins OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) : la
+- [ADR-003 Conventions de nommage des chemins OpenBao](/chezmoidotsh/arcane/wiki/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) : la
   convention de chemin des clients OIDC.
-- [ADR-004 Conventions de nommage des politiques OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) :
+- [ADR-004 Conventions de nommage des politiques OpenBao](/chezmoidotsh/arcane/wiki/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) :
   les politiques appliquées aux identifiants des clients.
-- [Archive SEC-20250808-00](/chezmoidotsh/arcane/wiki/archives/SEC-20250808-00-Ajouter-une-SecurityPolicy-OIDC-sur-une-HTTPRoute) : la
+- [Archive SEC-20250808-00](/chezmoidotsh/arcane/wiki/SEC-20250808-00-Ajouter-une-SecurityPolicy-OIDC-sur-une-HTTPRoute) : la
   procédure archivée qui appliquait cette décision.
 - [Envoy Gateway SecurityPolicy](https://gateway.envoyproxy.io/latest/api/extension_types/#securitypolicy) : la
   documentation technique de la ressource.

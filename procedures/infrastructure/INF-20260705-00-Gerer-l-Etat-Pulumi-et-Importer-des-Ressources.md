@@ -245,7 +245,7 @@ pulumi state delete $URN
   `chezmoi-sh-infra` et ses tâches `mise`.
 - [Proxmox VE](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/docs/PROXMOX-VE.md) : « Import an existing object » et « Rebuild the host ».
 - [TrueNAS](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/docs/TRUENAS.md) : l'emplacement physique de Garage, et donc de l'état.
-- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox) : autre procédure appliquée par la stack
+- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox) : autre procédure appliquée par la stack
   `chezmoi-sh-infra`.
 - [Documentation Pulumi sur l'import de ressources](https://www.pulumi.com/docs/iac/adopting-pulumi/import/) : référence
   officielle.

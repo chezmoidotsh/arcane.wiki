@@ -298,8 +298,8 @@ en œuvre.
 
 ## Pour aller plus loin
 
-- [ADR-011 Pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/decisions/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git)
+- [ADR-011 Pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git)
   : le motif de rendu des manifestes qu'ArgoCD synchronise dans le dépôt.
-- [ADR-014 Topologie Réseau](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab) : la topologie
+- [ADR-014 Topologie Réseau](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab) : la topologie
   réseau dans laquelle s'insèrent les clusters.
 - [Code de l'expérience](https://github.com/chezmoidotsh/arcane/blob/main/docs/experiments/tailscale-argocd-zero-trust/README.md) : environnement, manifestes et prérequis d'exécution.

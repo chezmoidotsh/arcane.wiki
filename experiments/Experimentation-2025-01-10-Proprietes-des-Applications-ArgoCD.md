@@ -300,7 +300,7 @@ ApplicationSets de production.
 
 ## Pour aller plus loin
 
-- [ADR-011 Pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/decisions/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git)
+- [ADR-011 Pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git)
   : les ApplicationSets lisent aujourd'hui les chemins `dist/`.
 - [Générateur Merge d'ArgoCD](https://argo-cd.readthedocs.io/en/stable/operator-manual/applicationset/Generators-Merge/)
   : la documentation du générateur utilisé.

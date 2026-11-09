@@ -27,7 +27,7 @@ Les accès suivants sont également nécessaires :
 ## Entrées requises
 
 Exporter ces variables une fois ; toutes les commandes suivantes se copient ensuite telles quelles. L'adresse de l'hôte
-est tenue à jour dans [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference).
+est tenue à jour dans [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference).
 
 ```sh
 export PVE_HOST=<nom d'hôte du nœud Proxmox>    # ex. pve-01.pve.chezmoi.sh
@@ -91,7 +91,7 @@ curl -s http://${PVE_IP}:${PORT}/metrics | grep node_uname_info
 
 Si le pare-feu du datacenter ou du nœud est actif, autoriser le TCP `${PORT}` en entrée depuis le VLAN 5, où se trouve
 le LXC `pve-exporter`. Aucun hôte n'est listé individuellement : le VLAN 5 sert de source, comme pour les autres règles
-du dépôt (voir [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference)).
+du dépôt (voir [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference)).
 
 ```sh
 # Afficher la règle à ajouter sous [RULES]
@@ -132,7 +132,7 @@ metrics = {
 > [Entrées requises](#entrées-requises).
 
 Reconstruire puis mettre à jour le LXC `pve-exporter` : la mise à jour échange le rootfs (voir
-[Mettre à jour un LXC par échange du rootfs](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260605-00-Mettre-a-Jour-un-LXC-par-Echange-du-Rootfs)). Mettre à
+[Mettre à jour un LXC par échange du rootfs](/chezmoidotsh/arcane/wiki/INF-20260605-00-Mettre-a-Jour-un-LXC-par-Echange-du-Rootfs)). Mettre à
 jour la version (CalVer `YYYY.MM.DD`) dans `flake.nix` avant de construire.
 
 ```sh
@@ -219,8 +219,8 @@ Supprimer ensuite la règle `IN ACCEPT` ajoutée à l'étape 4 de `/etc/pve/node
 
 - [README du LXC pve-exporter](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/src/infrastructure/proxmox/lxc/pve-exporter/README.md) :
   architecture, déploiement et exploitation du LXC qui scrape l'hôte.
-- [Mettre à jour un LXC par échange du rootfs](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260605-00-Mettre-a-Jour-un-LXC-par-Echange-du-Rootfs) :
+- [Mettre à jour un LXC par échange du rootfs](/chezmoidotsh/arcane/wiki/INF-20260605-00-Mettre-a-Jour-un-LXC-par-Echange-du-Rootfs) :
   mécanisme du `lxc:upgrade` utilisé à l'étape 5.
-- [ADR-013](/chezmoidotsh/arcane/wiki/decisions/ADR-013-Observabilite-Centralisee-VictoriaMetrics-sur-LXC) : la pile d'observabilité
+- [ADR-013](/chezmoidotsh/arcane/wiki/ADR-013-Observabilite-Centralisee-VictoriaMetrics-sur-LXC) : la pile d'observabilité
   centralisée qui reçoit ces métriques.
-- [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) : plan d'adressage du VLAN 5 et adresse de l'hôte.
+- [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) : plan d'adressage du VLAN 5 et adresse de l'hôte.

@@ -25,9 +25,9 @@ et ArgoCD représentent environ 25 % de surcoût.
 ## Pourquoi il est archivé
 
 La décision de ne pas utiliser Kubernetes pour `kazimierz.akn` est formalisée dans
-l'[ADR-008](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz). Le choix d'Ansible et de Docker
+l'[ADR-008](/chezmoidotsh/arcane/wiki/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz). Le choix d'Ansible et de Docker
 Compose qui en découlait a ensuite été remplacé par NixOS (`nixos-anywhere` et `sops-nix`) dans
-l'[ADR-016](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz), qui a supprimé le code Ansible. Ce texte
+l'[ADR-016](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz), qui a supprimé le code Ansible. Ce texte
 n'est plus qu'un historique de réflexion : les manifestes Kubernetes et les étapes manuelles qu'il décrit ne
 correspondent plus à aucun état du dépôt.
 
@@ -40,7 +40,7 @@ Le texte d'origine, en anglais, est figé à
 
 ## Pour aller plus loin
 
-- [ADR-008 Ansible plutôt que Kubernetes pour Kazimierz](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz)
+- [ADR-008 Ansible plutôt que Kubernetes pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz)
   : la décision de ne pas déployer `kazimierz.akn` sous Kubernetes.
-- [ADR-016 NixOS plutôt qu'Ansible](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : le remplacement
+- [ADR-016 NixOS plutôt qu'Ansible](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : le remplacement
   d'Ansible et de Docker Compose par NixOS.

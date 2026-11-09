@@ -1,7 +1,7 @@
 # MIGR-20260729-00 Migrer Amiya Vers Rhodes
 
 Cette fiche migrait le rôle de plateforme centrale (OpenBao, Pocket-Id, hub ArgoCD) de `amiya.akn` vers `rhodes.akn`, en
-suivant la chaîne du guide [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) et en ne décrivant que
+suivant la chaîne du guide [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) et en ne décrivant que
 les écarts avec une vraie reprise. Elle est archivée parce que la migration est terminée et que `projects/amiya.akn/`
 n'existe plus.
 
@@ -16,13 +16,13 @@ reprise avait été écrite pour cette migration, et du point de vue du nouveau 
 son déclassement sont le même événement. Elle relevait cinq écarts avec une vraie reprise.
 
 À l'étape 1, c'était le premier déploiement réel de `rhodes.clustertemplate.yaml` (rédigé le 2026-07-23), par la
-procédure [OMNI-20260721-00](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni). L'identifiant de
+procédure [OMNI-20260721-00](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni). L'identifiant de
 cluster 1 et le CIDR de pods `172.30.0.0/19` étaient déjà attribués dans le
-[plan d'adressage IP](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference).
+[plan d'adressage IP](/chezmoidotsh/arcane/wiki/IPAM-Reference).
 
 À l'étape 2, les `cnpg.cluster.yaml` de `vault` et de `pocket-id` s'amorçaient déjà depuis l'`ObjectStore` `amiya-akn`
 (`s3://cnpg-amiya-akn/{openbao,pocket-id}`), et non depuis `selfhosted` : rien à modifier, mais la restauration de
-[BKP-20260723-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) se vérifiait contre
+[BKP-20260723-00](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) se vérifiait contre
 l'entrée `externalClusters` `amiya-akn`.
 
 Entre les étapes 6 et 9, la
@@ -48,14 +48,14 @@ Le 2026-07-30, la validation via `/etc/hosts` a été déplacée dans le guide d
 ## Pourquoi il est archivé
 
 La migration est faite : `projects/` ne contient plus `amiya.akn`, et
-[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) indique que la reprise « a été validée à la
+[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) indique que la reprise « a été validée à la
 migration d'`amiya.akn` vers `rhodes.akn` ».
 
 Les références à `amiya-akn` restées dans `projects/rhodes.akn/` (`cnpg.objectstore.amiya-akn.yaml` et
 `barmanObjectName: amiya-akn` dans `src/apps/{vault,pocket-id}/`, `StackReference` `amiya.akn` dans
 `src/infrastructure/pulumi/stack/cloudnative-pg.ts`) étaient volontaires pour cette migration : elles pointent vers
 l'ancien stockage de sauvegarde. Pour une reprise future, le
-[plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Plan-de-Reprise-apres-Sinistre#lacunes) les classe
+[plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/Plan-de-Reprise-apres-Sinistre#lacunes) les classe
 parmi les lacunes : si la stack d'`amiya.akn` n'existe plus dans le backend Pulumi, l'étape 3 de Restaurer Rhodes
 échoue.
 
@@ -68,14 +68,14 @@ un commit : il reste valable après la suppression du fichier.
 
 ## Pour aller plus loin
 
-- [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) : la chaîne de 9 étapes suivie par cette
+- [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) : la chaîne de 9 étapes suivie par cette
   migration.
-- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Plan-de-Reprise-apres-Sinistre) : vue d'ensemble de
+- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/Plan-de-Reprise-apres-Sinistre) : vue d'ensemble de
   la reprise et de ses lacunes.
-- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) et
-  [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id) : étapes de restauration propres à chaque
+- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) et
+  [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id) : étapes de restauration propres à chaque
   composant.
-- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : allocation des CIDR de pods.
 - [Registre TXT d'external-dns](https://kubernetes-sigs.github.io/external-dns/latest/docs/registry/txt/) : modèle de
   propriété derrière la bascule DNS.

@@ -264,7 +264,7 @@ _Processus / environnement_ :
 
 ## Pour aller plus loin
 
-- [Mettre à jour Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) : la
+- [Mettre à jour Talos avec Omni](/chezmoidotsh/arcane/wiki/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) : la
   procédure de mise à jour des nœuds, où ajouter la capture de journaux avant une mise à jour risquée
-- [Incident 2026-05-26 : ImagePullBackOff circulaire Kyverno/Zot sur amiya](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya)
+- [Incident 2026-05-26 : ImagePullBackOff circulaire Kyverno/Zot sur amiya](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya)
   : autre incident de la même période sur le cluster de plateforme

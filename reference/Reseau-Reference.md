@@ -2,7 +2,7 @@
 
 Vue d'ensemble du réseau du homelab : topologie physique, double carte réseau des nœuds Talos, SDN Proxmox et rôle des
 VLAN. Les valeurs d'adressage (CIDR, plages, adresses statiques) ne sont pas répétées ici : elles sont dans
-[IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference).
+[IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference).
 
 > [!WARNING]\
 > Vérifiée contre le dépôt le 2026-10-11 ; l'état réel du réseau n'a pas été revérifié.
@@ -11,7 +11,7 @@ VLAN. Les valeurs d'adressage (CIDR, plages, adresses statiques) ne sont pas ré
 
 Un seul hyperviseur Proxmox (`pve-01`) est relié directement à l'UniFi Dream Machine Pro (UDM Pro), sans commutateur
 intermédiaire. L'UDM Pro est la passerelle L3 et porte les cinq VLAN décrits dans la section « VLANs » de
-[IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference#vlans).
+[IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference#vlans).
 
 L'hyperviseur expose deux bridges à ses invités :
 
@@ -27,7 +27,7 @@ Ils ont une adresse statique dans la zone de gestion du VLAN 5 et, pour la plupa
 ## Nœuds Talos : double carte réseau
 
 Chaque nœud Talos est une VM à deux interfaces, identiques pour tous les clusters
-([ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)).
+([ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)).
 
 | Interface | Réseau                                                  | Adresse du nœud | Trafic                                                                         |
 | --------- | ------------------------------------------------------- | --------------- | ------------------------------------------------------------------------------ |
@@ -38,7 +38,7 @@ Chaque nœud Talos est une VM à deux interfaces, identiques pour tous les clust
   cluster.
 - Le Gateway Cilium `internal` de chaque cluster est annoncé sur `talosnet` et n'est joignable que depuis ce réseau ; le
   Gateway `external` l'est depuis le LAN. Le détail est dans
-  [Passerelles Et DNS Reference](/chezmoidotsh/arcane/wiki/reference/Passerelles-et-DNS-Reference).
+  [Passerelles Et DNS Reference](/chezmoidotsh/arcane/wiki/Passerelles-et-DNS-Reference).
 - Le pare-feu Proxmox par VM est désactivé (`network_firewall: false`) sur `eth0` : il filtrerait les annonces ARP
   Cilium L2.
 - Le MTU de `eth1` est fixé à 1450 en prévision d'une migration éventuelle vers VXLAN.
@@ -57,7 +57,7 @@ Sources : `catalog/omni/machineclasses/README.md`, `catalog/omni/machineclasses/
 
 Un VNet unique évite de reconfigurer l'UDM Pro à chaque nouveau cluster. Contrepartie acceptée dans l'ADR-014 : le
 trafic de nœuds (`eth1`) n'est pas isolé en L2 par cluster. Les CIDR de `talosnet` et de sa plage parente sont dans la
-section « SDN Proxmox » de [IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference#sdn-proxmox--vnet-talosnet).
+section « SDN Proxmox » de [IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference#sdn-proxmox--vnet-talosnet).
 
 ## Diagramme de topologie
 
@@ -76,20 +76,20 @@ d2 docs/assets/network/topology.d2 docs/assets/network/topology.svg
 
 - _2026-10-11_ : migration vers le standard de documentation, en français ; page déplacée de `docs/network/README.md`,
   diagramme déplacé dans `docs/assets/network/`. Les valeurs d'adressage de l'ancien tableau « Quick Reference » sont
-  retirées au profit d'[IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference), et la numérotation « NIC 1 / NIC 2 » (cartes physiques de
+  retirées au profit d'[IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference), et la numérotation « NIC 1 / NIC 2 » (cartes physiques de
   l'hyperviseur) l'est aussi, faute de pouvoir la vérifier dans le dépôt. Corrections d'après le dépôt : les LXC ont
   deux interfaces (VLAN 5 et `talosnet`), comme le dit le diagramme `topology.d2`, et non une seule adresse statique sur
   `vmbr1` ; le Gateway `internal` sur `talosnet` est ajouté d'après
   `projects/<cluster>/src/infrastructure/kubernetes/cilium/internal.gateway.yaml` (voir
-  [Passerelles Et DNS Reference](/chezmoidotsh/arcane/wiki/reference/Passerelles-et-DNS-Reference)). Écarts relevés : `AGENTS.md` parle de « Proxmox SDN
+  [Passerelles Et DNS Reference](/chezmoidotsh/arcane/wiki/Passerelles-et-DNS-Reference)). Écarts relevés : `AGENTS.md` parle de « Proxmox SDN
   VXLAN » alors que `sdn.ts` déclare une zone `simple` (seul le MTU de `eth1` anticipe VXLAN), écart corrigé depuis dans `AGENTS.md` ; le nœud du diagramme
   garde l'identifiant interne `vnet-talos`, alors que le VNet s'appelle `talosnet`.
 
 ## Pour aller plus loin
 
-- [IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) : VLAN, plages, CIDR Kubernetes et règles de pare-feu.
-- [Passerelles Et DNS Reference](/chezmoidotsh/arcane/wiki/reference/Passerelles-et-DNS-Reference) : Gateways `internal` et `external` et DNS associé.
-- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference) : VLAN, plages, CIDR Kubernetes et règles de pare-feu.
+- [Passerelles Et DNS Reference](/chezmoidotsh/arcane/wiki/Passerelles-et-DNS-Reference) : Gateways `internal` et `external` et DNS associé.
+- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : pourquoi le réseau est conçu ainsi.
-- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox) : création
+- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox) : création
   de la zone et du VNet.

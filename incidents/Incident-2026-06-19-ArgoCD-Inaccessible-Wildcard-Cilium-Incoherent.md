@@ -80,5 +80,5 @@ des routes.**
 
 ## Pour aller plus loin
 
-- [Passerelles et DNS Reference](/chezmoidotsh/arcane/wiki/reference/Passerelles-et-DNS-Reference) : les Gateways Cilium `external` et
+- [Passerelles et DNS Reference](/chezmoidotsh/arcane/wiki/Passerelles-et-DNS-Reference) : les Gateways Cilium `external` et
   `internal` de chaque cluster et leurs listeners

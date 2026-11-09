@@ -3,7 +3,7 @@
 Restaurer l'état d'OpenBao sur un **nouveau** cluster Kubernetes, après la perte et la reconstruction complète de
 `rhodes.akn`, qui l'héberge. À la fin du guide, l'instance est descellée (unseal automatique), son stockage PostgreSQL
 est restauré depuis S3 et l'accès administrateur est récupéré avec le root token. Ce guide s'insère dans la chaîne
-décrite par [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes), qui donne les prérequis et l'ordre global.
+décrite par [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes), qui donne les prérequis et l'ordre global.
 
 Il restaure une instance **déjà initialisée** : son stockage (montages, politiques, rôles, backends d'authentification,
 secrets) arrive depuis le backup et déjà configuré. Il n'y a ni `bao operator init` ni `bao auth enable` ici : les deux
@@ -44,9 +44,9 @@ provisionner tous. Les tâches `dr:openbao:*` citées plus bas ne sont visibles 
 Accès et état requis :
 
 - Le nouveau cluster est monté jusqu'au CNI, au CSI et au CCM (voir
-  [Procédure OMNI-20260721-00](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni)), avec
+  [Procédure OMNI-20260721-00](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni)), avec
   l'opérateur CNPG, le plugin `barman-cloud.cloudnative-pg.io` et ESO déployés (voir
-  [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes), étape 2). ArgoCD n'est pas nécessaire.
+  [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes), étape 2). ArgoCD n'est pas nécessaire.
 - Un accès `kubectl` au nouveau cluster, avec le droit de créer des namespaces et de gérer des ressources à l'échelle du
   cluster (les liaisons RBAC font partie de ce qui est restauré), configuré selon l'étape de récupération du kubeconfig
   de la procédure OMNI-20260721-00.
@@ -68,7 +68,7 @@ export CLUSTER_CONTEXT=<contexte kubectl du nouveau cluster>   # ex. admin@rhode
 ### 1. Restaurer les secrets d'amorçage du namespace `vault`
 
 Le namespace `vault` et le secret `cnpg-backup-credentials` existent déjà (étape 3 de
-[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes)). Il reste deux secrets, dont aucun ne vient de Vault :
+[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes)). Il reste deux secrets, dont aucun ne vient de Vault :
 
 ```sh
 # openbao-softhsm-tokens : le seul secret qui doit rester chiffré avec SOPS dans Git
@@ -100,7 +100,7 @@ kubectl --context ${CLUSTER_CONTEXT} get secrets -n vault
 ### 2. Restaurer le cluster CNPG `openbao-database`
 
 Suivre en entier la
-[Procédure DB-20260723-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet), avec
+[Procédure DB-20260723-00](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet), avec
 les entrées suivantes :
 
 ```sh
@@ -185,13 +185,13 @@ chaîne :
 - `bao secrets list` et `bao auth list` confirment que les montages et backends sont bien restaurés ;
 - le `bao write auth/rhodes.akn/config ...` manuel de l'étape 6, si le backend d'authentification Kubernetes ne s'est
   pas auto-réparé ;
-- le `pulumi up` de `rhodes-akn-infra` (étape 7 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes)) s'authentifie auprès du même
+- le `pulumi up` de `rhodes-akn-infra` (étape 7 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes)) s'authentifie auprès du même
   `VAULT_ADDR` : exporter le même `VAULT_TOKEN` avant de le lancer.
 
 Une fois la Gateway et un certificat valide confirmés, `VAULT_ADDR` peut passer à `https://vault.chezmoi.sh` (utiliser
-la surcharge `/etc/hosts` de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) si le DNS local n'a pas encore rattrapé). Le SSO
+la surcharge `/etc/hosts` de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) si le DNS local n'a pas encore rattrapé). Le SSO
 Pocket-Id (membre du groupe OIDC `admin`, qui lie `sso-admin-policy`) devient alors la voie d'administration courante ;
-l'étape 8 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) vérifie cet aller-retour.
+l'étape 8 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) vérifie cet aller-retour.
 
 ### 6. Vérifier l'auto-réparation des backends d'authentification Kubernetes
 
@@ -263,13 +263,13 @@ lui-même, hors périmètre ici.
 
 ## Pour aller plus loin
 
-- [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) : la chaîne complète de reprise de `rhodes.akn`, dont ce guide est une étape.
-- [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id) : la restauration de Pocket-Id, indépendante de celle d'OpenBao.
-- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Plan-de-Reprise-apres-Sinistre) : le plan d'ensemble et les priorités de reprise.
-- [Procédure DB-20260723-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : la
+- [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) : la chaîne complète de reprise de `rhodes.akn`, dont ce guide est une étape.
+- [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id) : la restauration de Pocket-Id, indépendante de celle d'OpenBao.
+- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/Plan-de-Reprise-apres-Sinistre) : le plan d'ensemble et les priorités de reprise.
+- [Procédure DB-20260723-00](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : la
   mécanique de restauration CNPG utilisée à l'étape 2.
-- [ADR-002](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao),
-  [ADR-003](/chezmoidotsh/arcane/wiki/decisions/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) et
-  [ADR-004](/chezmoidotsh/arcane/wiki/decisions/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) : les conventions de montages, de
+- [ADR-002](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao),
+  [ADR-003](/chezmoidotsh/arcane/wiki/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) et
+  [ADR-004](/chezmoidotsh/arcane/wiki/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) : les conventions de montages, de
   chemins et de politiques de cette instance, provisionnés par le composant
   [`@chezmoi.sh/pulumi-cluster-vault`](../../../catalog/pulumi/components/cluster-vault/README.md).

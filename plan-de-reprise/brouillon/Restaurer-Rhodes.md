@@ -2,8 +2,8 @@
 
 Ce guide reconstruit `rhodes.akn` de bout en bout après la perte du cluster qui l'héberge : de l'environnement Proxmox
 vide jusqu'à un cluster synchronisé et géré par ArgoCD. Il enchaîne le provisionnement du cluster (Omni) et les deux
-guides propres aux composants, [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) et
-[Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id), dans l'ordre imposé par leurs dépendances.
+guides propres aux composants, [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) et
+[Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id), dans l'ordre imposé par leurs dépendances.
 
 > [!WARNING]\
 > Brouillon traduit, non validé : la refonte du plan de reprise est suivie dans
@@ -36,7 +36,7 @@ Exporter le contexte `kubectl` du nouveau cluster une fois ; les commandes suiva
 export CLUSTER_CONTEXT=<contexte kubectl du nouveau cluster>   # ex. admin@rhodes.akn
 ```
 
-Le détail du token root et de la reprise d'accès à OpenBao est dans [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao).
+Le détail du token root et de la reprise d'accès à OpenBao est dans [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao).
 
 ## Étapes
 
@@ -47,10 +47,10 @@ du template de cluster. Le reste de sa configuration (annonces L2, pool d'IP du 
 `NetworkPolicy`) est appliqué à la main à l'étape 2.
 
 Appliquer `projects/rhodes.akn/src/infrastructure/omni/rhodes.clustertemplate.yaml` avec `omnictl`, en suivant la
-[procédure OMNI-20260721-00](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) jusqu'à l'étape
+[procédure OMNI-20260721-00](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) jusqu'à l'étape
 8 (kubeconfig et vérification du CNI). Les étapes 9 et 10 de cette procédure (identité Proxmox, CSI et CCM)
 correspondent aux étapes 2 et 3 du présent guide, et sa
-[liste de validation](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#liste-de-validation)
+[liste de validation](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#liste-de-validation)
 est passée à l'étape 4. S'arrêter avant son étape 11 (enregistrement GitOps) : ArgoCD s'amorce en dernier.
 
 ### Étape 2 — Déployer `dist/infrastructure/kubernetes/`
@@ -101,8 +101,8 @@ Notes sur ce bloc :
 
 - **Ligne `external-dns/sops`.** Elle est séparée parce que `dist:render` n'écrit jamais dans `dist/` les secrets issus
   de ksops (voir son contrôle `_has_ksops`). Chaque dossier `sops/` de la chaîne demande ce même
-  `kustomize build ... | kubectl apply`, comme le font déjà l'étape 1 de [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) et
-  celle de [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id) pour leurs propres dossiers `sops/`. Celle-ci livre
+  `kustomize build ... | kubectl apply`, comme le font déjà l'étape 1 de [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) et
+  celle de [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id) pour leurs propres dossiers `sops/`. Celle-ci livre
   l'identifiant BIND RFC2136/TSIG dont la release `external-dns-bind` (appliquée par la ligne `dist/` qui la précède) a
   besoin.
 - **`cilium/` appliqué deux fois.** La première passe fait démarrer le CNI, la seconde, en fin de bloc, applique ce qui
@@ -130,7 +130,7 @@ Notes sur ce bloc :
 > propriété du manifeste d'amorçage vers celui rendu dans `dist/` (même mécanisme que l'adoption des ressources
 > appliquées à la main par ArgoCD à l'étape 9) et déclenche une courte mise à jour progressive du DaemonSet Cilium.
 > Cette coupure d'environ 2 minutes est attendue ; voir
-> [Coupure de connectivité de 2 minutes pendant la reprise de kube-proxy par Cilium](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#coupure-de-connectivité-de-2-minutes-pendant-la-reprise-de-kube-proxy-par-cilium).
+> [Coupure de connectivité de 2 minutes pendant la reprise de kube-proxy par Cilium](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#coupure-de-connectivité-de-2-minutes-pendant-la-reprise-de-kube-proxy-par-cilium).
 
 Deux familles d'erreurs sans gravité, qui se résolvent d'elles-mêmes, sont attendues à la première passe. Aucune ne
 signifie que l'étape 2 a échoué.
@@ -217,7 +217,7 @@ cilium status --wait
 ```
 
 Parcourir ensuite la
-[liste de validation](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#liste-de-validation) de
+[liste de validation](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#liste-de-validation) de
 la procédure OMNI-20260721-00 (critères V-001 à V-010). Il n'existe pas encore de script prêt à l'emploi dédié :
 `docs/experiments/20260617-proxmox-csi-ccm/scripts/validate.sh` couvre les mêmes critères mais utilise en dur les noms
 de `StorageClass` et de `StatefulSet` de cette expérience, pas ceux de `rhodes.akn` ; le prendre comme référence de ce
@@ -237,13 +237,13 @@ kubectl --context ${CLUSTER_CONTEXT} get pods -n cloudnative-pg-system
 
 ### Étape 5 — Restaurer OpenBao
 
-Suivre [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) en entier. Ce guide restaure le cluster CNPG `openbao-database` depuis
+Suivre [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) en entier. Ce guide restaure le cluster CNPG `openbao-database` depuis
 sa sauvegarde S3 Garage et rétablit l'accès administrateur à l'instance déjà configurée. Revenir ici une fois ses
 propres vérifications rapides passées.
 
 ### Étape 6 — Restaurer Pocket-Id
 
-Suivre [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id) en entier. Ce guide restaure la base CNPG de Pocket-Id et le secret
+Suivre [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id) en entier. Ce guide restaure la base CNPG de Pocket-Id et le secret
 de l'application, indépendamment d'OpenBao et de Vault. La connexion HTTPS/passkey n'est pas encore vérifiable à ce
 stade, car le certificat de la Gateway n'est valide qu'après l'étape 7 : l'étape 4 de ce guide décrit la solution de
 repli par port-forward. L'aller-retour OIDC vers OpenBao est validé plus tard, à l'étape 8.
@@ -251,8 +251,8 @@ repli par port-forward. L'aller-retour OIDC vers OpenBao est validé plus tard, 
 ### Entre les étapes 6 et 9 — valider en HTTPS réel via `/etc/hosts` (optionnel)
 
 Une fois OpenBao (étape 5) et Pocket-Id (étape 6) démarrés, les `HTTPRoute` et `Certificate` de leurs applications
-existent déjà (étape 3 de [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id) et son équivalent dans
-[Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao)) et sont valides, que le poste de l'opérateur ait ou non pris en compte les
+existent déjà (étape 3 de [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id) et son équivalent dans
+[Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao)) et sont valides, que le poste de l'opérateur ait ou non pris en compte les
 nouveaux enregistrements DNS. Ajouter des entrées temporaires sur le poste de l'opérateur pour valider contre les vrais
 noms d'hôte, sur un vrai certificat TLS déjà valide, au lieu de s'en remettre aux seules solutions de repli par
 port-forward :
@@ -263,11 +263,11 @@ port-forward :
 ```
 
 L'IP provient du pool LoadBalancer Cilium `external` de rhodes, `10.0.0.64/29` (voir
-l'[IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference)).
+l'[IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference)).
 
 Cela compte surtout pour Pocket-Id : la connexion passkey/WebAuthn exige un contexte sécurisé (HTTPS et nom d'hôte
 correct) et ne fonctionne pas sur un simple port-forward (voir l'encart `[!IMPORTANT]` de
-[Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id)). Le contournement par fichier hosts permet de valider de bout en bout la
+[Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id)). Le contournement par fichier hosts permet de valider de bout en bout la
 connexion passkey (étape 6) et l'aller-retour SSO Pocket-Id vers OpenBao (étape 8) sans attendre la propagation ni le
 cache des résolveurs DNS.
 
@@ -319,7 +319,7 @@ kubectl --context ${CLUSTER_CONTEXT} apply --server-side -f projects/rhodes.akn/
 ```
 
 ArgoCD s'auto-héberge sur `rhodes.akn` (modèle hub, voir la
-[topologie GitOps hub et spoke](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#topologie-gitops-hub-et-spoke))
+[topologie GitOps hub et spoke](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#topologie-gitops-hub-et-spoke))
 et s'amorce en dernier, volontairement : il **adopte** chaque ressource déjà appliquée à la main aux étapes 2 à 8 au
 lieu d'en être une dépendance, et son propre `ExternalSecret` OIDC a besoin que l'étape 7 soit faite.
 
@@ -336,8 +336,8 @@ devrait être nécessaire.
 | CNI, CSI, CCM                       | `cilium status --wait` et la liste de validation de la procédure OMNI-20260721-00 passent                                                                                            | 1 et 2, contrôlées à l'étape 4 |
 | ESO et opérateur CNPG démarrés      | `kubectl get pods -n external-secrets-system` et `-n cloudnative-pg-system` montrent `Running` (le `ClusterSecretStore vault.chezmoi.sh` reste en échec jusqu'à l'étape 5 : attendu) | 2, contrôlées à l'étape 4      |
 | Pulumi en mode recovery             | `pulumi config get recovery` renvoie `true` ; `cnpg-backup-credentials` existe dans les namespaces `vault`, `pocket-id` et `o11y-system`                                             | 3                              |
-| OpenBao                             | vérifications rapides de [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao)                                                                                                                   | 5                              |
-| Pocket-Id                           | vérifications rapides de [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id)                                                                                                               | 6                              |
+| OpenBao                             | vérifications rapides de [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao)                                                                                                                   | 5                              |
+| Pocket-Id                           | vérifications rapides de [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id)                                                                                                               | 6                              |
 | ESO entièrement synchronisé         | `kubectl get externalsecret -A` montre `SecretSynced`, pas `SecretSyncedError`                                                                                                       | 7                              |
 | cert-manager, external-dns, Gateway | Un `Certificate` est émis ; les enregistrements DNS internes sont publiés par external-dns (UniFi et BIND)                                                                           | 2, fonctionnels immédiatement  |
 | `external-dns/sops` appliqué        | `kubectl --context ${CLUSTER_CONTEXT} get secret external-dns-bind-secret -n external-dns-system` existe                                                                             | 2                              |
@@ -392,7 +392,7 @@ devrait être nécessaire.
   ses parts de clé de reprise Shamir sont conservés dans le gestionnaire de secrets personnel de l'opérateur, ce qui le
   rend inutile. L'étape 5 n'a plus de séparation option A/B ni de dépendance à la disponibilité de Pocket-Id ; l'étape 7
   demande d'exporter le même token root pour que son `pulumi up` authentifie son provider Vault. Raisonnement complet
-  dans l'historique de [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao).
+  dans l'historique de [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao).
 - _2026-07-28_ : Second exercice complet, étapes 1 à 4. Correction de la création des namespaces de l'étape 2, qui
   utilisait `kubectl annotate` au lieu de `kubectl label` : Pod Security Admission lit les labels du namespace, pas ses
   annotations, donc la dérogation PSA de `proxmox-system` ne faisait rien et bloquait tout le DaemonSet
@@ -434,11 +434,11 @@ devrait être nécessaire.
 
 ## Pour aller plus loin
 
-- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Plan-de-Reprise-apres-Sinistre) : le plan global dont ce guide traite le cluster
+- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/Plan-de-Reprise-apres-Sinistre) : le plan global dont ce guide traite le cluster
   `rhodes.akn`.
-- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) : l'étape 5, restauration d'OpenBao et reprise d'accès administrateur.
-- [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id) : l'étape 6, restauration de Pocket-Id.
-- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : le
+- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) : l'étape 5, restauration d'OpenBao et reprise d'accès administrateur.
+- [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id) : l'étape 6, restauration de Pocket-Id.
+- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : le
   provisionnement du cluster et la liste de validation CNI/CSI/CCM.
-- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet)
+- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet)
   : la restauration d'un cluster CNPG depuis la sauvegarde S3.

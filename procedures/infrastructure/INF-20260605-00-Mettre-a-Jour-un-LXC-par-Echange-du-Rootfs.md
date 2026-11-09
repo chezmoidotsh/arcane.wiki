@@ -283,7 +283,7 @@ volumes non référencés.
   `lxc.sh` utilisés par cette procédure.
 - [README du conteneur observability](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/src/infrastructure/proxmox/lxc/observability/README.md)
   : création initiale du conteneur et configuration du conteneur.
-- [ADR-013 Observabilité centralisée](/chezmoidotsh/arcane/wiki/decisions/ADR-013-Observabilite-Centralisee-VictoriaMetrics-sur-LXC) :
+- [ADR-013 Observabilité centralisée](/chezmoidotsh/arcane/wiki/ADR-013-Observabilite-Centralisee-VictoriaMetrics-sur-LXC) :
   décision à l'origine du conteneur `observability`.
-- [Installer node-exporter sur Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260620-00-Installer-Node-Exporter-sur-Proxmox) : autre procédure
+- [Installer node-exporter sur Proxmox](/chezmoidotsh/arcane/wiki/INF-20260620-00-Installer-Node-Exporter-sur-Proxmox) : autre procédure
   d'infrastructure sur le nœud Proxmox.

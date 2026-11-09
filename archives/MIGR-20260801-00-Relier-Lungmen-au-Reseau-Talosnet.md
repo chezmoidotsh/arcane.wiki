@@ -57,8 +57,8 @@ et la politique réseau de rhodes autorise `toCIDR: 10.128.0.20/32`, avec la men
 MIGR-20260801-00 » : l'adresse `10.128.0.19` ci-dessus n'est plus la bonne. Le fichier
 `projects/lungmen.akn/src/infrastructure/talos/lungmen-akn-01.patch-config.yaml` n'existe plus dans l'arbre. Le retour à
 la règle `toFQDNs` reste conditionné au basculement DNS de lungmen (issue 1188, PR 3). Pour la topologie réseau
-actuelle, voir [ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab),
-[Réseau](/chezmoidotsh/arcane/wiki/reference/Reseau-Reference) et [Plan d'adressage IP](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference).
+actuelle, voir [ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab),
+[Réseau](/chezmoidotsh/arcane/wiki/Reseau-Reference) et [Plan d'adressage IP](/chezmoidotsh/arcane/wiki/IPAM-Reference).
 
 Ce qui n'a pas été vérifié depuis le dépôt : l'état réel de la seconde carte du nœud dans Proxmox, l'adresse DHCP
 actuellement attribuée à `eth1` et la raison du passage de `10.128.0.19` à `10.128.0.20`.
@@ -72,9 +72,9 @@ Le texte d'origine, en anglais, est figé à
 
 ## Pour aller plus loin
 
-- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : le VNet `talosnet` et le motif à deux cartes réutilisé ici.
-- [Réseau](/chezmoidotsh/arcane/wiki/reference/Reseau-Reference) : la topologie réseau actuelle.
-- [Plan d'adressage IP](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) : le VNet `talosnet` et la réservation `lungmen-legacy`.
-- [Archive MIGR-20260628-00](/chezmoidotsh/arcane/wiki/archives/MIGR-20260628-00-Migrer-les-Noeuds-Talos-du-VLAN-2-au-VLAN-5) : la procédure sœur dont
+- [Réseau](/chezmoidotsh/arcane/wiki/Reseau-Reference) : la topologie réseau actuelle.
+- [Plan d'adressage IP](/chezmoidotsh/arcane/wiki/IPAM-Reference) : le VNet `talosnet` et la réservation `lungmen-legacy`.
+- [Archive MIGR-20260628-00](/chezmoidotsh/arcane/wiki/MIGR-20260628-00-Migrer-les-Noeuds-Talos-du-VLAN-2-au-VLAN-5) : la procédure sœur dont
   celle-ci reprend le schéma attacher, vérifier, redémarrer.

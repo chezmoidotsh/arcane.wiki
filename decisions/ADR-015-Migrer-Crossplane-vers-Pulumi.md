@@ -293,12 +293,12 @@ Phase 1 (maintenant) : locale, sans cluster   Phase 2 (différée) : dans le clu
 
 ## Pour aller plus loin
 
-- [ADR-003 Conventions de nommage des chemins OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) et
-  [ADR-004 Conventions de nommage des politiques OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) :
+- [ADR-003 Conventions de nommage des chemins OpenBao](/chezmoidotsh/arcane/wiki/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) et
+  [ADR-004 Conventions de nommage des politiques OpenBao](/chezmoidotsh/arcane/wiki/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) :
   les conventions que les ressources Vault/OpenBao migrées doivent continuer de suivre.
-- [ADR-008 Ansible plutôt que Kubernetes pour Kazimierz](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) : un
+- [ADR-008 Ansible plutôt que Kubernetes pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) : un
   cas antérieur de choix d'un modèle d'exécution plus léger plutôt que d'un motif imposé dans le cluster.
-- [Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
+- [Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
   : la procédure d'état et d'import sur le backend Garage.
 - [Expérience Pulumi contre Crossplane](https://github.com/chezmoidotsh/arcane/blob/main/docs/experiments/20260702-pulumi-crossplane-evaluation/README.md) : le POC (#1089)
   dont les constats fondent cette décision.

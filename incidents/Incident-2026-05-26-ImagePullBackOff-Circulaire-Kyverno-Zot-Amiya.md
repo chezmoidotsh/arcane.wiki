@@ -242,9 +242,9 @@ images de la couche de stockage via un registre qui dépend de ce même stockage
 
 ## Pour aller plus loin
 
-- [Incident 2026-05-25 Saturation du disque de Zot](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-25-Saturation-Disque-Zot-ImagePullBackOff) :
+- [Incident 2026-05-25 Saturation du disque de Zot](/chezmoidotsh/arcane/wiki/Incident-2026-05-25-Saturation-Disque-Zot-ImagePullBackOff) :
   l'incident de la veille, dont le contournement `system-cluster-critical` était le signal d'alerte manqué
-- [ADR-012 Remplacer Kyverno par OPA](/chezmoidotsh/arcane/wiki/decisions/ADR-012-Remplacer-Kyverno-par-OPA) : la décision qui a remplacé la
+- [ADR-012 Remplacer Kyverno par OPA](/chezmoidotsh/arcane/wiki/ADR-012-Remplacer-Kyverno-par-OPA) : la décision qui a remplacé la
   réécriture d'images à l'exécution par une vérification en CI
 - [SEC001 Imposer le registre local](https://github.com/chezmoidotsh/arcane/blob/main/catalog/opa/rules/SEC001-enforce-local-registry.md) : la règle OPA qui
   remplace la politique Kyverno

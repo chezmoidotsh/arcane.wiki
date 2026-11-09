@@ -12,7 +12,7 @@ template-version: "2.0.0"
 
 ## Contexte et problème
 
-L'[ADR-008](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) a établi que `kazimierz.akn`, la passerelle
+L'[ADR-008](/chezmoidotsh/arcane/wiki/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) a établi que `kazimierz.akn`, la passerelle
 publique Pangolin, est un VPS unique et non un cluster Kubernetes, et a choisi Ansible + Docker Compose pour le
 configurer. Le VPS vit désormais sur une instance Oracle Cloud Always Free A1 provisionnée par Pulumi, qui démarre une
 image Ubuntu standard. Un playbook Ansible y installait Docker, Tailscale, UFW et les mises à jour automatiques, puis
@@ -163,15 +163,15 @@ Pangolin et les conteneurs Docker restent, et la décision de l'ADR-008 contre K
 
 ## Pour aller plus loin
 
-- [ADR-008 Ansible plutôt que Kubernetes pour Kazimierz](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) : la
+- [ADR-008 Ansible plutôt que Kubernetes pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) : la
   décision supplantée en partie, sur la gestion de configuration.
-- [ADR-001 Gestion centralisée des secrets](/chezmoidotsh/arcane/wiki/decisions/ADR-001-Gestion-Centralisee-des-Secrets) : le cadre des secrets (SOPS +
+- [ADR-001 Gestion centralisée des secrets](/chezmoidotsh/arcane/wiki/ADR-001-Gestion-Centralisee-des-Secrets) : le cadre des secrets (SOPS +
   age pour ceux qui vivent dans Git).
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/guides/Initialiser-Kazimierz) : la procédure d'installation et de mise à jour sous
+- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : la procédure d'installation et de mise à jour sous
   NixOS.
-- [Archive : migration de Kazimierz vers NixOS](/chezmoidotsh/arcane/wiki/archives/Migration-de-Kazimierz-vers-NixOS) : le compte rendu de
+- [Archive : migration de Kazimierz vers NixOS](/chezmoidotsh/arcane/wiki/Migration-de-Kazimierz-vers-NixOS) : le compte rendu de
   la bascule d'Ansible vers NixOS.
-- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton) : l'hôte OCI dont le modèle NixOS a été repris.
+- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton) : l'hôte OCI dont le modèle NixOS a été repris.
 - [Notes de session de la tentative antérieure](https://github.com/chezmoidotsh/arcane/blob/main/.agents/sessions/20260801-kazimierz-nixos-vs-ansible.md) : la
   première tentative NixOS, abandonnée le 2026-08-01.
 - [nixos-anywhere](https://github.com/nix-community/nixos-anywhere) et [sops-nix](https://github.com/Mic92/sops-nix) :

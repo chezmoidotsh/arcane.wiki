@@ -9,7 +9,7 @@ commencer et les cinq circularités de bootstrap encore présentes sont connus.
 > Brouillon traduit, non validé : la refonte du plan de reprise est suivie dans
 > [l'issue 1109](https://github.com/chezmoidotsh/arcane/issues/1109). Écrit le 2026-10-11 à partir du dépôt ; aucune
 > étape n'a été rejouée sur les serveurs ni les clusters. Ce plan n'a jamais été éprouvé de bout en bout. Seules les
-> étapes 1 à 4 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) ont été rejouées sur un vrai cluster (exercice du 2026-07-28,
+> étapes 1 à 4 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) ont été rejouées sur un vrai cluster (exercice du 2026-07-28,
 > consigné dans son historique). Les étapes marquées « non documenté » n'ont aucune procédure dans le dépôt.
 
 ## Par où commencer
@@ -70,15 +70,15 @@ flowchart TD
 
 | Couche                        | Exige des couches au-dessus                                                                                                                   | Source                                                                                                                                                                                                                            |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| UDM Pro (UniFi)               | Rien : configuration manuelle dans l'interface                                                                                                | [ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab), [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference)                                                                                               |
+| UDM Pro (UniFi)               | Rien : configuration manuelle dans l'interface                                                                                                | [ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab), [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference)                                                                                               |
 | `pve-01`                      | Réseau (VLAN 5) ; puis, pour sa configuration, la stack Pulumi `chezmoi-sh-infra`, donc Garage                                                | [`PROXMOX-VE.md`](../../../projects/chezmoi.sh/docs/PROXMOX-VE.md), [`stack/proxmox/`](../../../projects/chezmoi.sh/src/infrastructure/pulumi/stack/proxmox/README.md)                                                            |
 | PBS                           | `pve-01` ; clé d'application B2 et datastore créés par Pulumi ; clé de chiffrement côté client conservée dans OpenBao                         | [`PROXMOX_BACKUP_SERVER.md`](../../../projects/chezmoi.sh/docs/PROXMOX_BACKUP_SERVER.md), [`stack/proxmox-backup-server/README.md`](../../../projects/chezmoi.sh/src/infrastructure/pulumi/stack/proxmox-backup-server/README.md) |
 | NAS (TrueNAS)                 | `pve-01` (VM, disques en passthrough) ; PBS pour restaurer la VM ; Pulumi pour datasets, partages, utilisateurs et apps                       | [`TRUENAS.md`](../../../projects/chezmoi.sh/docs/TRUENAS.md)                                                                                                                                                                      |
 | Garage                        | Le dataset `zp1hs01/applications/truenas/fr.deuxfleurs.garage` ; secrets `garage_*` de la config Pulumi                                       | [`stack/truenas/apps.ts`](../../../projects/chezmoi.sh/src/infrastructure/pulumi/stack/truenas/apps.ts)                                                                                                                           |
-| Stack `chezmoi-sh-infra`      | Garage (backend `s3://pulumi-states`) ; passphrase SOPS ; mot de passe `root@pam` ; OpenBao, Pocket-Id et clusters joignables (voir plus bas) | [`Pulumi.yaml`](../../../projects/chezmoi.sh/src/infrastructure/pulumi/Pulumi.yaml), [Procédure INF-20260705-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)               |
+| Stack `chezmoi-sh-infra`      | Garage (backend `s3://pulumi-states`) ; passphrase SOPS ; mot de passe `root@pam` ; OpenBao, Pocket-Id et clusters joignables (voir plus bas) | [`Pulumi.yaml`](../../../projects/chezmoi.sh/src/infrastructure/pulumi/Pulumi.yaml), [Procédure INF-20260705-00](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)               |
 | LXC de plateforme             | `pve-01` ; secrets chiffrés avec SOPS dans Git (jetons Cloudflare et Tailscale copiés depuis les sorties Pulumi)                              | [`.mise.toml` de `chezmoi.sh`](../../../projects/chezmoi.sh/.mise.toml), [`.sops.yaml`](../../../projects/chezmoi.sh/.sops.yaml)                                                                                                  |
 | Omni                          | LXC `omni` et son volume `/persistent` (clé GPG `omni.asc`, CA Talos, `omni.db`)                                                              | [`lxc/omni/README.md`](../../../projects/chezmoi.sh/src/infrastructure/proxmox/lxc/omni/README.md)                                                                                                                                |
-| VM Talos                      | Omni, `omni-infra-provider-proxmox`, machine classes, SDN `talosnet` et identité `omni@pve` créés par Pulumi, DNS `talosnet-dns`              | [Procédure OMNI-20260721-00](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni), [séparation DNS](/chezmoidotsh/arcane/wiki/reference/Passerelles-et-DNS-Reference)                                                       |
+| VM Talos                      | Omni, `omni-infra-provider-proxmox`, machine classes, SDN `talosnet` et identité `omni@pve` créés par Pulumi, DNS `talosnet-dns`              | [Procédure OMNI-20260721-00](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni), [séparation DNS](/chezmoidotsh/arcane/wiki/Passerelles-et-DNS-Reference)                                                       |
 | Clusters Kubernetes           | Zot (toute image passe par `oci.chezmoi.sh`) ; Secret Proxmox CCM/CSI écrit par `chezmoi-sh-infra` ; Garage pour les sauvegardes              | [`SEC001`](../../../catalog/opa/rules/SEC001-enforce-local-registry.md), [`rhodes-akn-bootstrap.ts`](../../../projects/chezmoi.sh/src/infrastructure/pulumi/stack/proxmox/access/rhodes-akn-bootstrap.ts)                         |
 | ArgoCD (hub sur `rhodes.akn`) | Clé age `argocd-sops-age-key` et identifiants GitHub chiffrés avec SOPS ; OpenBao pour son `ExternalSecret` OIDC                              | [`src/argocd/README.md`](../../../projects/rhodes.akn/src/argocd/README.md)                                                                                                                                                       |
 
@@ -110,10 +110,10 @@ dépendances d'exécution (le service tourne, mais une fonction manque).
 | Projet            | Exige des autres projets                                                                                                                                                                                | Source                                                                                                                                                                                                                                                   |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `chezmoi.sh`      | Garage pour son état ; et, depuis que la stack écrit dans OpenBao, dans Pocket-Id et dans les clusters : `rhodes.akn` (OpenBao, Pocket-Id) et les contextes Kubernetes de `rhodes.akn` et `lungmen.akn` | [`stack/truenas/users/`](../../../projects/chezmoi.sh/src/infrastructure/pulumi/stack/truenas/users/README.md), [`stack/pocket-id.ts`](../../../projects/chezmoi.sh/src/infrastructure/pulumi/stack/pocket-id.ts), `stack/proxmox/access/*-bootstrap.ts` |
-| `rhodes.akn`      | `chezmoi.sh` (Secret `kube-system/rhodes-akn-bootstrap-pve`, groupes Pocket-Id) ; Garage ; Omni ; Zot                                                                                                   | [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes), étape 3                                                                                                                                                                                                         |
-| `lungmen.akn`     | `rhodes.akn` : OpenBao (ESO), Pocket-Id (OIDC), ArgoCD hub ; `chezmoi.sh` (Secret Proxmox, groupes Pocket-Id, mots de passe SMB dans OpenBao) ; Garage                                                  | [Initialiser Lungmen](/chezmoidotsh/arcane/wiki/guides/Initialiser-Lungmen), [`stack/velero.ts`](../../../projects/lungmen.akn/src/infrastructure/pulumi/stack/velero.ts)                                                                                                 |
-| `kazimierz.akn`   | Pocket-Id (fournisseur d'identité de Pangolin) ; groupes de `chezmoi.sh` ; Tailscale. Aucune dépendance à OpenBao dans le code                                                                          | [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/guides/Initialiser-Kazimierz), [`stack/pocket-id/`](../../../projects/kazimierz.akn/src/infrastructure/pulumi/stack/pocket-id/index.ts)                                                                                 |
-| `rimbilliton.akn` | Stack `kazimierz.akn` (compartiment parent), Pocket-Id, groupes de `chezmoi.sh`, Tailscale, B2. OpenBao seulement comme copie conseillée du mot de passe restic                                         | [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton), [Procédure BKP-20261005-00](/chezmoidotsh/arcane/wiki/procedures/backups/BKP-20261005-00-Restaurer-Minecraft-depuis-Restic)                                                                           |
+| `rhodes.akn`      | `chezmoi.sh` (Secret `kube-system/rhodes-akn-bootstrap-pve`, groupes Pocket-Id) ; Garage ; Omni ; Zot                                                                                                   | [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes), étape 3                                                                                                                                                                                                         |
+| `lungmen.akn`     | `rhodes.akn` : OpenBao (ESO), Pocket-Id (OIDC), ArgoCD hub ; `chezmoi.sh` (Secret Proxmox, groupes Pocket-Id, mots de passe SMB dans OpenBao) ; Garage                                                  | [Initialiser Lungmen](/chezmoidotsh/arcane/wiki/Initialiser-Lungmen), [`stack/velero.ts`](../../../projects/lungmen.akn/src/infrastructure/pulumi/stack/velero.ts)                                                                                                 |
+| `kazimierz.akn`   | Pocket-Id (fournisseur d'identité de Pangolin) ; groupes de `chezmoi.sh` ; Tailscale. Aucune dépendance à OpenBao dans le code                                                                          | [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz), [`stack/pocket-id/`](../../../projects/kazimierz.akn/src/infrastructure/pulumi/stack/pocket-id/index.ts)                                                                                 |
+| `rimbilliton.akn` | Stack `kazimierz.akn` (compartiment parent), Pocket-Id, groupes de `chezmoi.sh`, Tailscale, B2. OpenBao seulement comme copie conseillée du mot de passe restic                                         | [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton), [Procédure BKP-20261005-00](/chezmoidotsh/arcane/wiki/BKP-20261005-00-Restaurer-Minecraft-depuis-Restic)                                                                           |
 
 Le projet `hass` lit lui aussi les groupes Pocket-Id de `chezmoi.sh` ; ce plan ne le couvre pas.
 
@@ -147,8 +147,8 @@ La clé age vient en premier : elle déchiffre les passphrases Pulumi
 ### 1. Rétablir le réseau
 
 - **Exige** : rien d'autre que le matériel.
-- **Référence** : le plan d'adressage est dans [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference), la topologie dans
-  [ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab). La configuration de l'UDM
+- **Référence** : le plan d'adressage est dans [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference), la topologie dans
+  [ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab). La configuration de l'UDM
   Pro est manuelle par décision ; sa reconstruction est non documentée.
 
 ### 2. Reconstruire l'hôte `pve-01`
@@ -158,7 +158,7 @@ La clé age vient en premier : elle déchiffre les passphrases Pulumi
   et 2 : installer Proxmox VE, recréer l'adresse de gestion et les ponts `vmbr0` et `vmbr1`, restaurer la clé de
   chiffrement PBS). L'installation de Proxmox VE elle-même est non documentée au-delà de cette liste.
 - Réinstaller le hook conntrack de l'hôte avec le playbook `pve.yaml`
-  ([Procédure INF-20260730-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB)).
+  ([Procédure INF-20260730-00](/chezmoidotsh/arcane/wiki/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB)).
 - La configuration gérée par Pulumi (SDN, identités, pools, ACME, pare-feu) attend l'étape 5 : son état est sur Garage.
 
 ### 3. Remettre PBS en service
@@ -197,10 +197,10 @@ La clé age vient en premier : elle déchiffre les passphrases Pulumi
 - **Exige** : Garage joignable sur `s3.chezmoi.sh` ; une clé d'application Garage sur `pulumi-states` ; la passphrase de
   la stack (SOPS) ; le mot de passe `root@pam` ; les identifiants des fournisseurs.
 - **Référence** : l'accès à l'état et la création d'une nouvelle clé Garage sont à l'étape 1 de la
-  [Procédure INF-20260705-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
+  [Procédure INF-20260705-00](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
   ; l'application avec `root@pam` est dans « Deploy a change » de
   [`PROXMOX-VE.md`](../../../projects/chezmoi.sh/docs/PROXMOX-VE.md) ; le SDN dans la
-  [Procédure INF-20260627-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox). Relancer
+  [Procédure INF-20260627-00](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox). Relancer
   l'application Garage sans état Pulumi est non documenté (les valeurs sont dans `stack/truenas/apps.ts`).
 - Ce premier `pulumi up` intervient avant OpenBao, Pocket-Id et les clusters. Les ressources qui en dépendent
   (`vault.kv.SecretV2` de `stack/truenas/users/`, groupes de `stack/pocket-id.ts`, Secrets Kubernetes de
@@ -219,7 +219,7 @@ La clé age vient en premier : elle déchiffre les passphrases Pulumi
 - **Référence** : restauration depuis PBS (« Restore a guest from backup » dans
   [`PROXMOX-VE.md`](../../../projects/chezmoi.sh/docs/PROXMOX-VE.md)), ou reconstruction de l'image et remplacement du
   rootfs
-  ([Procédure INF-20260605-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260605-00-Mettre-a-Jour-un-LXC-par-Echange-du-Rootfs),
+  ([Procédure INF-20260605-00](/chezmoidotsh/arcane/wiki/INF-20260605-00-Mettre-a-Jour-un-LXC-par-Echange-du-Rootfs),
   [`lxc/omni/README.md`](../../../projects/chezmoi.sh/src/infrastructure/proxmox/lxc/omni/README.md)). Les machine
   classes d'Omni sont perdues si Omni est réinitialisé : les réappliquer avec `mise run omni:machineclass:apply`.
 
@@ -227,10 +227,10 @@ La clé age vient en premier : elle déchiffre les passphrases Pulumi
 
 - **Exige** : Omni et son fournisseur d'infrastructure ; Zot ; le Secret Proxmox écrit par `chezmoi-sh-infra` ; Garage
   (sauvegardes CNPG d'OpenBao et de Pocket-Id) ; la clé age ; le root token d'OpenBao.
-- **Référence** : [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) en entier. Il enchaîne la
-  [Procédure OMNI-20260721-00](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni),
-  [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao), [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id) (tous deux avec la
-  [Procédure DB-20260723-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet)) et
+- **Référence** : [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) en entier. Il enchaîne la
+  [Procédure OMNI-20260721-00](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni),
+  [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao), [Restaurer Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id) (tous deux avec la
+  [Procédure DB-20260723-00](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet)) et
   l'amorçage d'ArgoCD.
 
 ### 8. Repasser la stack `chezmoi-sh-infra`
@@ -244,16 +244,16 @@ La clé age vient en premier : elle déchiffre les passphrases Pulumi
 
 - **Exige** : `rhodes.akn` complet (OpenBao, Pocket-Id, ArgoCD) ; le Secret Proxmox écrit par `chezmoi-sh-infra` ; les
   mots de passe SMB dans OpenBao (étape 8).
-- **Référence** : [Initialiser Lungmen](/chezmoidotsh/arcane/wiki/guides/Initialiser-Lungmen). L'enregistrement comme spoke dans ArgoCD
+- **Référence** : [Initialiser Lungmen](/chezmoidotsh/arcane/wiki/Initialiser-Lungmen). L'enregistrement comme spoke dans ArgoCD
   est manuel (`argocd cluster add`, issue #1282).
 
 ### 10. Restaurer les données de `lungmen.akn`
 
 - **Exige** : Garage (buckets CNPG et `velero-lungmen-akn`) ; les identifiants S3 dans OpenBao.
 - **Référence** : bases CNPG avec la
-  [Procédure DB-20260723-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet),
+  [Procédure DB-20260723-00](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet),
   volumes avec la
-  [Procédure BKP-20260805-00](/chezmoidotsh/arcane/wiki/procedures/backups/BKP-20260805-00-Restaurer-un-PVC-Velero-sous-GitOps). Les
+  [Procédure BKP-20260805-00](/chezmoidotsh/arcane/wiki/BKP-20260805-00-Restaurer-un-PVC-Velero-sous-GitOps). Les
   données sur le NAS (Immich, Paperless-ngx, médias) reviennent avec l'étape 4.
 
 Les clusters CNPG de `rhodes.akn` (OpenBao, Pocket-Id) sont restaurés à l'étape 7.
@@ -263,10 +263,10 @@ Les clusters CNPG de `rhodes.akn` (OpenBao, Pocket-Id) sont restaurés à l'éta
 Les deux VPS ne dépendent pas de `pve-01` pour tourner ; ils ne se reconstruisent que s'ils sont perdus eux-mêmes.
 
 - **`kazimierz.akn`** : exige Pocket-Id, Tailscale et la stack `chezmoi.sh` (groupes). Voir
-  [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/guides/Initialiser-Kazimierz), y compris la restauration de l'état de Pangolin.
+  [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz), y compris la restauration de l'état de Pangolin.
 - **`rimbilliton.akn`** : exige la stack `kazimierz.akn`, Pocket-Id, Tailscale et B2. Voir
-  [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton), puis la
-  [Procédure BKP-20261005-00](/chezmoidotsh/arcane/wiki/procedures/backups/BKP-20261005-00-Restaurer-Minecraft-depuis-Restic) pour les
+  [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton), puis la
+  [Procédure BKP-20261005-00](/chezmoidotsh/arcane/wiki/BKP-20261005-00-Restaurer-Minecraft-depuis-Restic) pour les
   mondes.
 
 ## Circularités de bootstrap
@@ -287,7 +287,7 @@ L'issue #1109 en liste cinq. Chacune a été revérifiée contre le dépôt le 2
   `chezmoi-sh-infra` provisionne l'application Garage (`stack/truenas/apps.ts`), le NAS qui la porte, PBS qui sauvegarde
   le NAS et la configuration de `pve-01`.
 - **Ce qui a changé** : la
-  [Procédure INF-20260705-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
+  [Procédure INF-20260705-00](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
   ne cite plus de projet disparu (historique du 2026-10-11) et documente la création d'une clé Garage (étape 1). L'issue
   #1285 sur cette clé est fermée.
 - **État** : ouverte. La seule copie de l'état hors du NAS est la synchronisation quotidienne de
@@ -340,7 +340,7 @@ L'issue #1109 en liste cinq. Chacune a été revérifiée contre le dépôt le 2
   dans le Secret `argocd-sops-age-key` de `rhodes.akn`, lui-même chiffré pour la même clé
   (`src/argocd/sops/age-key.secret.yaml`). Aucune copie indépendante du poste et du cluster n'est documentée.
 - **État** : atténuée. L'unseal ne dépend pas d'OpenBao (le jeton SoftHSM est dans Git) et l'accès administrateur passe
-  par le root token hors dépôt ([Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao)). Restent ouverts : les données d'OpenBao
+  par le root token hors dépôt ([Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao)). Restent ouverts : les données d'OpenBao
   n'ont pas de copie hors du NAS autre que B2, et la clé age n'a pas de copie de secours documentée.
 - **Mitigation à décider** : documenter l'emplacement de secours de la clé age (hors ligne) ; envisager un `ObjectStore`
   CNPG secondaire hors du NAS pour OpenBao.
@@ -353,7 +353,7 @@ L'issue #1109 en liste cinq. Chacune a été revérifiée contre le dépôt le 2
 - **Ce qui a changé** : la dépendance est plus large que l'issue ne le dit. La même stack déclare les groupes Pocket-Id
   (`stack/pocket-id.ts`, qui exige Pocket-Id joignable) et écrit des Secrets dans `rhodes.akn` et `lungmen.akn`
   (`stack/proxmox/access/rhodes-akn-bootstrap.ts`, `lungmen-akn-bootstrap.ts`). L'étape 3 de
-  [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) demande ce `pulumi up` avant OpenBao et Pocket-Id, sans mentionner ces
+  [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) demande ce `pulumi up` avant OpenBao et Pocket-Id, sans mentionner ces
   dépendances.
 - **État** : ouverte. Le README affirme que le reste de la stack s'applique quand OpenBao est absent ; ce n'est pas
   vérifié par un essai.
@@ -403,10 +403,10 @@ Aucune issue n'est ouverte à ce jour pour ces points :
 
 ## Pour aller plus loin
 
-- [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) : la chaîne de reprise du cluster de plateforme, étape 7 de ce plan.
-- [Procédure INF-20260705-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
+- [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) : la chaîne de reprise du cluster de plateforme, étape 7 de ce plan.
+- [Procédure INF-20260705-00](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
   : l'emplacement de l'état Pulumi et l'accès au backend.
 - [Proxmox VE](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/docs/PROXMOX-VE.md) : l'hôte, ses sauvegardes et sa reconstruction.
 - [TrueNAS](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/docs/TRUENAS.md) : le NAS, Garage et la synchronisation vers B2.
-- [ADR-015](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi) : pourquoi le cycle de vie des VM et des LXC reste
+- [ADR-015](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi) : pourquoi le cycle de vie des VM et des LXC reste
   manuel.

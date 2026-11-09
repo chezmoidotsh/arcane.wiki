@@ -14,7 +14,7 @@ instance), les enregistrements DNS, le bucket B2, la clé Tailscale ainsi que le
 secret du client dans Pocket-Id (`stack/pocket-id.ts`). L'instance démarre sur une image Ubuntu standard, avec
 uniquement une clé SSH injectée par cloud-init (configuration Pulumi `ssh_authorized_keys`). NixOS est ensuite installé
 par-dessus avec `nixos-anywhere`, la seule étape manuelle. Le guide jumeau
-[Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/guides/Initialiser-Kazimierz) suit le même schéma pour le VPS `kazimierz.akn`.
+[Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) suit le même schéma pour le VPS `kazimierz.akn`.
 
 Le flake NixOS vit dans `projects/rimbilliton.akn/src/infrastructure/nixos/` : `flake.nix` expose une sortie par
 architecture (`rimbilliton-akn-aarch64` pour l'OCI A1, `rimbilliton-akn-x86_64` pour un test), `configuration.nix` porte
@@ -297,13 +297,13 @@ Le `config.yml` de Wings est rendu au démarrage à partir des secrets SOPS (mon
    serveurs. Au plus 16 serveurs peuvent tourner en même temps, un par allocation.
 3. **Sauvegardes** : exécuter `systemctl start restic-backups-minecraft`, puis contrôler le snapshot avec
    `restic snapshots` sur le dépôt B2. Pour restaurer depuis ces sauvegardes, voir
-   [BKP-20261005-00](/chezmoidotsh/arcane/wiki/procedures/backups/BKP-20261005-00-Restaurer-Minecraft-depuis-Restic).
+   [BKP-20261005-00](/chezmoidotsh/arcane/wiki/BKP-20261005-00-Restaurer-Minecraft-depuis-Restic).
 
 Les changements ultérieurs se déploient par Tailscale avec `mise run nixos:oci:update`, qui exécute
 `nixos-rebuild switch --flake .#rimbilliton-akn-aarch64 --target-host root@rimbilliton-akn` via `nonix`. Il n'y a pas de
 mise à jour automatique, volontairement : l'instance n'est pas encore supervisée et un retour arrière propre est
-difficile (voir [ADR-008](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz), qui traite de
-`kazimierz.akn` et s'applique ici aussi, et [ADR-016](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz)).
+difficile (voir [ADR-008](/chezmoidotsh/arcane/wiki/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz), qui traite de
+`kazimierz.akn` et s'applique ici aussi, et [ADR-016](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz)).
 
 ## Historique
 
@@ -318,8 +318,8 @@ difficile (voir [ADR-008](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-pl
 ## Pour aller plus loin
 
 - [README de rimbilliton.akn](https://github.com/chezmoidotsh/arcane/blob/main/projects/rimbilliton.akn/README.md) : architecture et vue d'ensemble du projet.
-- [Restaurer Minecraft depuis restic](/chezmoidotsh/arcane/wiki/procedures/backups/BKP-20261005-00-Restaurer-Minecraft-depuis-Restic) :
+- [Restaurer Minecraft depuis restic](/chezmoidotsh/arcane/wiki/BKP-20261005-00-Restaurer-Minecraft-depuis-Restic) :
   reconstruire l'hôte ou restaurer un monde depuis B2.
-- [Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
+- [Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
   : le backend S3 de la stack et l'import de ressources existantes.
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/guides/Initialiser-Kazimierz) : le même schéma d'installation NixOS pour le VPS `kazimierz.akn`.
+- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : le même schéma d'installation NixOS pour le VPS `kazimierz.akn`.

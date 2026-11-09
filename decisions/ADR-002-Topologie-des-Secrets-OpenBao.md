@@ -16,7 +16,7 @@ template-version: "2.0.0"
 ## Contexte et problème
 
 Après la mise en place réussie d'OpenBao comme solution centralisée de gestion des secrets (documentée dans
-[ADR-001](/chezmoidotsh/arcane/wiki/decisions/ADR-001-Gestion-Centralisee-des-Secrets)), il reste à déterminer la structure d'organisation optimale des
+[ADR-001](/chezmoidotsh/arcane/wiki/ADR-001-Gestion-Centralisee-des-Secrets)), il reste à déterminer la structure d'organisation optimale des
 secrets au sein de l'instance OpenBao. Cette décision influe sur l'isolation de sécurité, la complexité opérationnelle
 et la scalabilité à long terme.
 
@@ -350,11 +350,11 @@ uniquement, sans accès aux clusters :
 L'écart entre la structure décidée et celle du dépôt est le résultat attendu de l'évolution des clusters, pas d'un
 changement de principe : un montage KV v2 par cluster, nommé d'après le cluster, plus un montage `shared/`. Le montage
 `personal/` a été ajouté depuis ; il n'est couvert par aucune des décisions de cet ADR. La convention de chemins relève
-de [ADR-003](/chezmoidotsh/arcane/wiki/decisions/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) et celle des politiques de
-[ADR-004](/chezmoidotsh/arcane/wiki/decisions/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao).
+de [ADR-003](/chezmoidotsh/arcane/wiki/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) et celle des politiques de
+[ADR-004](/chezmoidotsh/arcane/wiki/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao).
 
 La sauvegarde et la restauration d'OpenBao sont décrites dans le guide
-[Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao).
+[Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao).
 
 ### Évolutions envisagées
 
@@ -393,12 +393,12 @@ platform/ (espace de noms racine)
 
 ## Pour aller plus loin
 
-- [ADR-001](/chezmoidotsh/arcane/wiki/decisions/ADR-001-Gestion-Centralisee-des-Secrets) : établit OpenBao comme solution de gestion des secrets retenue.
-- [ADR-003](/chezmoidotsh/arcane/wiki/decisions/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) : conventions de nommage des chemins dans les
+- [ADR-001](/chezmoidotsh/arcane/wiki/ADR-001-Gestion-Centralisee-des-Secrets) : établit OpenBao comme solution de gestion des secrets retenue.
+- [ADR-003](/chezmoidotsh/arcane/wiki/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) : conventions de nommage des chemins dans les
   montages définis ici.
-- [ADR-004](/chezmoidotsh/arcane/wiki/decisions/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) : conventions de nommage et de portée des
+- [ADR-004](/chezmoidotsh/arcane/wiki/ADR-004-Conventions-de-Nommage-des-Politiques-OpenBao) : conventions de nommage et de portée des
   politiques.
-- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) : restauration de l'instance OpenBao.
+- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) : restauration de l'instance OpenBao.
 - [Composant cluster-vault](https://github.com/chezmoidotsh/arcane/blob/main/catalog/pulumi/components/cluster-vault/README.md) : automatisation Pulumi des
   montages par cluster.
 - [Guide de structure des espaces de noms de HashiCorp](https://developer.hashicorp.com/vault/tutorials/enterprise/namespace-structure)

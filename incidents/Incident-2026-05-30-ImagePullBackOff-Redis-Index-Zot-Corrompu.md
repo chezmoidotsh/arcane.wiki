@@ -319,9 +319,9 @@ manuelle.
 
 ## Pour aller plus loin
 
-- [Incident 2026-05-25 Saturation Disque Zot ImagePullBackOff](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-25-Saturation-Disque-Zot-ImagePullBackOff)
+- [Incident 2026-05-25 Saturation Disque Zot ImagePullBackOff](/chezmoidotsh/arcane/wiki/Incident-2026-05-25-Saturation-Disque-Zot-ImagePullBackOff)
   : même mode de défaillance (corruption de l'index Zot), déclencheur distinct.
-- [Incident 2026-05-26 ImagePullBackOff Circulaire Kyverno Zot Amiya](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya)
+- [Incident 2026-05-26 ImagePullBackOff Circulaire Kyverno Zot Amiya](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya)
   : origine suspectée de la corruption de l'index.
-- [ADR-012 Remplacer Kyverno Par OPA](/chezmoidotsh/arcane/wiki/decisions/ADR-012-Remplacer-Kyverno-par-OPA) : décision qui a remplacé
+- [ADR-012 Remplacer Kyverno Par OPA](/chezmoidotsh/arcane/wiki/ADR-012-Remplacer-Kyverno-par-OPA) : décision qui a remplacé
   Kyverno après ces incidents.

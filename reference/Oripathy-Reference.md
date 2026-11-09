@@ -12,7 +12,7 @@ Inventaire des versions déployées depuis le dépôt, construit par la CI pour 
 Oripathy est un ensemble de workflows n8n, hors de ce dépôt. Chaque matin, il indique au mainteneur quel composant
 déployé mettre à jour : une CVE qui touche l'infrastructure, ou une version qui vaut le coup. Son entrée est construite
 par la CI à partir de ce dépôt. Les annotations décrivent quoi suivre ; elles remplacent le flux piloté par commentaires
-de [Renovate](/chezmoidotsh/arcane/wiki/reference/Renovate-Reference).
+de [Renovate](/chezmoidotsh/arcane/wiki/Renovate-Reference).
 
 ## Application
 
@@ -279,4 +279,4 @@ nixpkgs restent vides et les paquets non annotés ne sont pas détectés (un ave
 - [`scripts/oripathy:seal`](../../scripts/oripathy:seal) : le chiffrement du bundle.
 - [Workflow `oripathy-inventory`](../../.github/workflows/pull_request,schedule,workflow_dispatch.oripathy-inventory.yaml)
   : la CI.
-- [Renovate Reference](/chezmoidotsh/arcane/wiki/reference/Renovate-Reference) : l'ancien flux piloté par commentaires.
+- [Renovate Reference](/chezmoidotsh/arcane/wiki/Renovate-Reference) : l'ancien flux piloté par commentaires.

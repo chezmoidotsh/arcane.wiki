@@ -99,7 +99,7 @@ Vérifier ensuite le chemin de mise à jour :
 - la version cible n'est pas plus d'un minor au-dessus de la version actuelle ;
 - la version de Kubernetes du template (`kubernetes.version`) reste dans la plage prise en charge par la version cible ;
 - si le saut franchit un minor, le faire en deux passages (cette procédure répétée) ; si la version de Kubernetes doit
-  aussi monter, suivre [Mettre à jour Kubernetes avec Omni](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260525-01-Mettre-a-Jour-Kubernetes-avec-Omni)
+  aussi monter, suivre [Mettre à jour Kubernetes avec Omni](/chezmoidotsh/arcane/wiki/INF-20260525-01-Mettre-a-Jour-Kubernetes-avec-Omni)
   dans l'ordre qu'impose la matrice de compatibilité.
 
 > [!IMPORTANT]\
@@ -255,9 +255,9 @@ les workloads tournent longtemps sur la nouvelle version, moins le retour est s�
 
 - [Règle REL001](https://github.com/chezmoidotsh/arcane/blob/main/catalog/opa/rules/REL001-single-instance-cnpg-disable-pdb.md) : la règle OPA qui impose
   `enablePDB: false` aux clusters CNPG mono-instance.
-- [Mettre à jour Kubernetes avec Omni](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260525-01-Mettre-a-Jour-Kubernetes-avec-Omni) : la mise à jour de
+- [Mettre à jour Kubernetes avec Omni](/chezmoidotsh/arcane/wiki/INF-20260525-01-Mettre-a-Jour-Kubernetes-avec-Omni) : la mise à jour de
   Kubernetes, à coordonner avec celle de Talos.
-- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : application du
+- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : application du
   template avec `omnictl cluster template` et surveillance de la convergence.
 - [Mise à jour d'un cluster dans Omni](https://docs.siderolabs.com/omni/cluster-management/upgrading-clusters) :
   documentation officielle d'Omni sur l'ordre des nœuds, le drain et l'annulation, consultée le 2026-10-11.

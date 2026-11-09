@@ -41,8 +41,8 @@ macOS, clé d'authentification Tailscale à usage unique.
 
 La migration est terminée et le code Ansible qu'elle mentionnait a été retiré de l'arbre (le dossier
 `src/infrastructure/ansible/` n'existe plus dans `projects/kazimierz.akn/`). Le guide courant pour une (ré)installation
-est [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/guides/Initialiser-Kazimierz). La décision est portée par
-l'[ADR-016](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz), qui remplace le choix de gestion de
+est [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz). La décision est portée par
+l'[ADR-016](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz), qui remplace le choix de gestion de
 configuration de l'ADR-008.
 
 ## Texte intégral
@@ -54,8 +54,8 @@ Le texte d'origine, en anglais, est figé à
 
 ## Pour aller plus loin
 
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/guides/Initialiser-Kazimierz) : le guide courant d'installation et de réinstallation.
-- [ADR-016 NixOS plutôt qu'Ansible pour Kazimierz](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : la
+- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : le guide courant d'installation et de réinstallation.
+- [ADR-016 NixOS plutôt qu'Ansible pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : la
   décision qui a motivé la migration.
-- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton) : le modèle NixOS + `nixos-anywhere` suivi par la
+- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton) : le modèle NixOS + `nixos-anywhere` suivi par la
   migration.

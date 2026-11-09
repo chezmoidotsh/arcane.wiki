@@ -237,7 +237,7 @@ Assisted-by: github-copilot:claude-sonnet-4.6
 ## Pour aller plus loin
 
 - [axnic/gitsym](https://github.com/axnic/gitsym) : la convention extraite de cet ADR, avec sa spécification.
-- [Renovate](/chezmoidotsh/arcane/wiki/reference/Renovate-Reference) : la configuration Renovate et l'écart du preset `:gitmoji`.
+- [Renovate](/chezmoidotsh/arcane/wiki/Renovate-Reference) : la configuration Renovate et l'écart du preset `:gitmoji`.
 - [Configuration de commitlint](https://github.com/chezmoidotsh/arcane/blob/main/.commitlintrc.js) : la liste faisant foi des types et des scopes.
 - [Skill git-commit](https://github.com/chezmoidotsh/arcane/blob/main/.agents/skills/git-commit/SKILL.md) : le processus de rédaction des commits pour les agents.
 - [Gitmoji](https://gitmoji.dev/) : la convention précédente.

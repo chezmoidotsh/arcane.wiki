@@ -258,9 +258,9 @@ cette structure en couches ; Swiss Cheese rend explicite l'absence de défenses 
 
 ## Pour aller plus loin
 
-- [Incident 2026-05-26 ImagePullBackOff circulaire Kyverno Zot Amiya](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya)
+- [Incident 2026-05-26 ImagePullBackOff circulaire Kyverno Zot Amiya](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya)
   : l'effondrement du cluster amiya du lendemain, précédé par le contournement `system-cluster-critical` décrit ici
-- [Incident 2026-05-30 ImagePullBackOff Redis Index Zot Corrompu](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-ImagePullBackOff-Redis-Index-Zot-Corrompu)
+- [Incident 2026-05-30 ImagePullBackOff Redis Index Zot Corrompu](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-ImagePullBackOff-Redis-Index-Zot-Corrompu)
   : une nouvelle corruption d'index Zot
-- [ADR-012 Remplacer Kyverno par OPA](/chezmoidotsh/arcane/wiki/decisions/ADR-012-Remplacer-Kyverno-par-OPA) : la décision qui a retiré
+- [ADR-012 Remplacer Kyverno par OPA](/chezmoidotsh/arcane/wiki/ADR-012-Remplacer-Kyverno-par-OPA) : la décision qui a retiré
   Kyverno

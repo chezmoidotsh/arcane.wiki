@@ -458,20 +458,20 @@ Une liste de contrôle normative concise (le _pourquoi_ figure dans les décisio
 
 ## Pour aller plus loin
 
-- [ADR-001 Gestion centralisée des secrets](/chezmoidotsh/arcane/wiki/decisions/ADR-001-Gestion-Centralisee-des-Secrets) : OpenBao porte les secrets de
+- [ADR-001 Gestion centralisée des secrets](/chezmoidotsh/arcane/wiki/ADR-001-Gestion-Centralisee-des-Secrets) : OpenBao porte les secrets de
   le conteneur (jeton Cloudflare, clé OAuth Tailscale, URL d'Alertmanager).
-- [ADR-002 Topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao) : l'emplacement des secrets
+- [ADR-002 Topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao) : l'emplacement des secrets
   d'observabilité.
-- [ADR-005 Authentification OIDC par Envoy Gateway](/chezmoidotsh/arcane/wiki/decisions/ADR-005-Authentification-OIDC-par-Envoy-Gateway) : le modèle
+- [ADR-005 Authentification OIDC par Envoy Gateway](/chezmoidotsh/arcane/wiki/ADR-005-Authentification-OIDC-par-Envoy-Gateway) : le modèle
   OIDC Pocket-Id de Grafana.
-- [ADR-008 Ansible plutôt que Kubernetes pour Kazimierz](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) :
+- [ADR-008 Ansible plutôt que Kubernetes pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) :
   précédent pour quitter Kubernetes quand il ne sert pas la charge ; le modèle d'agent de `kazimierz` en découle.
-- [ADR-015 Migrer Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi) : le remplacement de Crossplane
+- [ADR-015 Migrer Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi) : le remplacement de Crossplane
   cité dans la décision initiale.
 - [README du LXC d'observabilité](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/src/infrastructure/proxmox/lxc/observability/README.md) et
   [README du LXC `oci-registry`](../../projects/chezmoi.sh/src/infrastructure/proxmox/lxc/oci-registry/README.md), sur
   lequel il est modelé : l'implémentation.
-- [Mettre à jour un LXC par échange du rootfs](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260605-00-Mettre-a-Jour-un-LXC-par-Echange-du-Rootfs)
+- [Mettre à jour un LXC par échange du rootfs](/chezmoidotsh/arcane/wiki/INF-20260605-00-Mettre-a-Jour-un-LXC-par-Echange-du-Rootfs)
   : la mise à jour de le conteneur.
 - [#1013 : volume de WAL `apps-secured` plein, cluster hors service plus de 4 jours](https://github.com/chezmoidotsh/arcane/issues/1013)
   : l'incident déclencheur.

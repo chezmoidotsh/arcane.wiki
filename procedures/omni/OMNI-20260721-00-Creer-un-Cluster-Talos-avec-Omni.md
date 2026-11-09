@@ -261,7 +261,7 @@ omnictl cluster template sync -f $TEMPLATE_FILE
 log. Si le drapeau manque et qu'un nœud s'est déjà enregistré, la correction exige de **supprimer et recréer le nœud**,
 car le champ `providerID` de Kubernetes est immuable une fois défini : redémarrer le kubelet avec le bon drapeau ne
 corrige pas un nœud déjà enregistré. Source :
-[l'expérimentation Proxmox CSI/CCM](/chezmoidotsh/arcane/wiki/experiments/Experimentation-2026-06-17-Proxmox-CSI-et-CCM), section «
+[l'expérimentation Proxmox CSI/CCM](/chezmoidotsh/arcane/wiki/Experimentation-2026-06-17-Proxmox-CSI-et-CCM), section «
 Résultats », « Points d'attention relevés ». Le template de base (`catalog/omni/clustertemplates/base.yaml`) ne contient
 **pas** ce patch : les templates de `rhodes.akn` et de `lungmen.akn` l'ajoutent explicitement. Vérifier que la copie
 contient :
@@ -305,7 +305,7 @@ kubectl get pods -A
 
 Ce kubeconfig utilise l'authentification OIDC d'Omni (interactive). Les procédures de mise à jour utilisent un
 kubeconfig de service account, voir
-[INF-20260525-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni).
+[INF-20260525-00](/chezmoidotsh/arcane/wiki/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni).
 
 Vérifier que Cilium tourne :
 
@@ -362,7 +362,7 @@ aucun job du dépôt n'applique les stacks Pulumi à intervalle régulier.
 
 Le Proxmox CCM (`proxmox-cloud-controller-manager`) et le plugin CSI (`proxmox-csi-plugin`) se déploient dans
 `proxmox-system` à partir des manifests rendus dans `dist/` du projet (voir
-l'[ADR-011](/chezmoidotsh/arcane/wiki/decisions/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git)), selon la convention habituelle
+l'[ADR-011](/chezmoidotsh/arcane/wiki/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git)), selon la convention habituelle
 `src/infrastructure/kubernetes/<nom>/` du dépôt. Ils sont appliqués à la main
 (`kubectl apply --server-side -f dist/...`), car aucun ArgoCD n'existe encore sur ce cluster à ce stade de l'amorçage.
 
@@ -505,12 +505,12 @@ une commande de réépinglage sont suivies par l'issue [#1357](https://github.co
 
 ## Pour aller plus loin
 
-- [ADR-014 : topologie réseau du homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [ADR-014 : topologie réseau du homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : définit le supernet des CIDR de Pod (`172.30.0.0/16`) et l'allocation d'un `/19` par cluster. La table de référence
-  des CIDR de Pod par cluster est dans [Allocation IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference).
-- [ADR-011 : pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/decisions/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git)
+  des CIDR de Pod par cluster est dans [Allocation IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference).
+- [ADR-011 : pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git)
   : le motif de pré-rendu dans `dist/` utilisé à l'étape 10.
-- [Expérimentation Proxmox CSI/CCM](/chezmoidotsh/arcane/wiki/experiments/Experimentation-2026-06-17-Proxmox-CSI-et-CCM) : architecture,
+- [Expérimentation Proxmox CSI/CCM](/chezmoidotsh/arcane/wiki/Experimentation-2026-06-17-Proxmox-CSI-et-CCM) : architecture,
   ordre de déploiement, rôles et tokens Proxmox, contrainte du drapeau cloud-provider (étape 6) et critères V-001 à
   V-010.
 - [Documentation d'Omni](https://omni.sidero.dev/) : référence d'`omnictl` et des templates de cluster.

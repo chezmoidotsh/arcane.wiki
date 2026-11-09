@@ -339,9 +339,9 @@ informations apparaissent.
 
 ## Pour aller plus loin
 
-- [ADR-002 Topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao) : organisation des montages et des
+- [ADR-002 Topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao) : organisation des montages et des
   espaces de secrets dans OpenBao, décision qui prolonge celle-ci.
-- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) : reprise après sinistre d'OpenBao.
+- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) : reprise après sinistre d'OpenBao.
 - [Documentation de HashiCorp Vault](https://developer.hashicorp.com/vault) : référence de l'API dont OpenBao est le
   fork.
 - [Intégration de Vault à Kubernetes](https://developer.hashicorp.com/vault/docs/platform/k8s) : modes d'intégration à

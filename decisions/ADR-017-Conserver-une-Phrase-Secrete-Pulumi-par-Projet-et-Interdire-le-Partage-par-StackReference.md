@@ -305,8 +305,8 @@ Question ouverte : une sortie non secrète reste-t-elle lisible par `StackRefere
 
 ## Pour aller plus loin
 
-- [ADR-015](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi) : adoption de Pulumi et phase Operator différée.
-- [ADR-001](/chezmoidotsh/arcane/wiki/decisions/ADR-001-Gestion-Centralisee-des-Secrets) et [ADR-002](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao) :
+- [ADR-015](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi) : adoption de Pulumi et phase Operator différée.
+- [ADR-001](/chezmoidotsh/arcane/wiki/ADR-001-Gestion-Centralisee-des-Secrets) et [ADR-002](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao) :
   OpenBao comme source des secrets.
 - [`INF-20260705-00`](../procedures/infrastructure/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources.md) :
   organisation du backend d'état et du fournisseur de secrets.

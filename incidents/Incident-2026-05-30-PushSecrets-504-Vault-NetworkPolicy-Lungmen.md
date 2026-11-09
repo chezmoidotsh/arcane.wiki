@@ -190,8 +190,8 @@ symptôme à la condition structurelle ; aucune ramification vers des causes ind
 
 ## Pour aller plus loin
 
-- [Incident 2026-05-25 : échec d'authentification Vault du ClusterSecretStore de Lungmen](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)
+- [Incident 2026-05-25 : échec d'authentification Vault du ClusterSecretStore de Lungmen](/chezmoidotsh/arcane/wiki/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)
   : l'incident précédent sur la même chaîne d'authentification ESO → OpenBao
-- [Initialiser Lungmen](/chezmoidotsh/arcane/wiki/guides/Initialiser-Lungmen) : le guide d'amorçage visé par la liste de contrôle de test de
+- [Initialiser Lungmen](/chezmoidotsh/arcane/wiki/Initialiser-Lungmen) : le guide d'amorçage visé par la liste de contrôle de test de
   fumée
-- [ADR-015](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi) : la décision qui remplace Crossplane par Pulumi
+- [ADR-015](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi) : la décision qui remplace Crossplane par Pulumi

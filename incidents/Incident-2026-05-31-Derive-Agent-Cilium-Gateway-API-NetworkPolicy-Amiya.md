@@ -313,9 +313,9 @@ Chaîne de défaillance 2 : 503 après le redémarrage de l'agent (NetworkPolicy
 
 - [NET001, règle OPA sur l'entité ingress de Cilium Gateway](https://github.com/chezmoidotsh/arcane/blob/main/catalog/opa/rules/NET001-require-cilium-gateway-ingress-entity.md)
   : la règle qui encode la correspondance `fromEntities: [ingress]` exigée par cet incident.
-- [Passerelles et DNS Reference](/chezmoidotsh/arcane/wiki/reference/Passerelles-et-DNS-Reference) : les Gateways Cilium actuelles de chaque
+- [Passerelles et DNS Reference](/chezmoidotsh/arcane/wiki/Passerelles-et-DNS-Reference) : les Gateways Cilium actuelles de chaque
   cluster.
-- [ADR-012, remplacer Kyverno par OPA](/chezmoidotsh/arcane/wiki/decisions/ADR-012-Remplacer-Kyverno-par-OPA) : le choix d'OPA en CI pour
+- [ADR-012, remplacer Kyverno par OPA](/chezmoidotsh/arcane/wiki/ADR-012-Remplacer-Kyverno-par-OPA) : le choix d'OPA en CI pour
   valider les manifestes.
-- [Incident 2026-05-25, échec d'authentification Vault du ClusterSecretStore de Lungmen](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)
+- [Incident 2026-05-25, échec d'authentification Vault du ClusterSecretStore de Lungmen](/chezmoidotsh/arcane/wiki/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)
   : même famille state-drift, changement de configuration appliqué sans redémarrage du composant.

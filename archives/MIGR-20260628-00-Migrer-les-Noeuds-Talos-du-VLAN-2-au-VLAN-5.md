@@ -56,8 +56,8 @@ Le texte d'origine, en anglais, est figé à
 
 ## Pour aller plus loin
 
-- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : la décision qui a motivé la migration (VLAN 5, double carte, SDN).
-- [Plan d'adressage IP](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) : VLAN, sous-réseaux et règles inter-VLAN.
-- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox) : prérequis
+- [Plan d'adressage IP](/chezmoidotsh/arcane/wiki/IPAM-Reference) : VLAN, sous-réseaux et règles inter-VLAN.
+- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox) : prérequis
   de la migration (VNet `talosnet`, trunk VLAN 5).

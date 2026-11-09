@@ -250,7 +250,7 @@ Suites prévues par l'issue #1028 :
 
 - [`projects/lungmen.akn/src/infrastructure/kubernetes/proxmox/`](../../projects/lungmen.akn/src/infrastructure/kubernetes/proxmox/kustomization.yaml)
   : le déploiement du CSI et du CCM issu de cette expérience.
-- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : la topologie Proxmox sur laquelle tournent les VM Talos.
 - [Plugin CSI](https://github.com/sergelogvinov/proxmox-csi-plugin/blob/main/docs/options.md) : les options de
   `StorageClass`.

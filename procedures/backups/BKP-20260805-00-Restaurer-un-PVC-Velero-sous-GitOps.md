@@ -371,7 +371,7 @@ procédure : un nombre désiré incohérent est ce qui a causé l'orphelinage.
 
 - [Expérience EXP-2026-007, sauvegarde de PVC avec Velero](https://github.com/chezmoidotsh/arcane/blob/main/docs/experiments/20260803-velero-pvc-backup/README.md) :
   l'expérience locale qui a précédé l'adoption de Velero pour les PVC.
-- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : la
+- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : la
   procédure équivalente pour une base CloudNative-PG, qui ne passe pas par Velero.
 - [velero-io/velero#9461](https://github.com/velero-io/velero/issues/9461) : le ticket amont qui correspond à ce mode
   d'échec (`PodVolumeRestore` bloqué quand son Pod cible n'existe plus), clos « by design » ; aucun changement amont à

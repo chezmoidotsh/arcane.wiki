@@ -2,7 +2,7 @@
 
 Source de vérité de tout l'adressage IP du homelab : VLAN, VNet SDN, CIDR Kubernetes, pools LoadBalancer Cilium et
 règles de pare-feu qui bornent ce que chaque plage peut joindre. Cette page est mise à jour avant d'ajouter un cluster,
-un service ou une IP statique. La topologie physique est dans [Réseau Reference](/chezmoidotsh/arcane/wiki/reference/Reseau-Reference).
+un service ou une IP statique. La topologie physique est dans [Réseau Reference](/chezmoidotsh/arcane/wiki/Reseau-Reference).
 
 > [!WARNING]\
 > Vérifiée contre le dépôt le 2026-10-11 ; l'état réel de Proxmox, de l'UDM Pro et des clusters n'a pas été revérifié.
@@ -124,14 +124,14 @@ contient exactement 8 × `/29`. L'ordre suit la création des clusters ; le bac 
 | `10.0.0.120/29` | .120 à .127    | sandbox / dernier cluster de production |
 
 Pour désactiver le suivi de connexion (conntrack) sur ces pools, voir
-[Désactiver le suivi de connexion des pools LB](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB).
+[Désactiver le suivi de connexion des pools LB](/chezmoidotsh/arcane/wiki/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB).
 
 ## SDN Proxmox : VNet talosnet
 
 Réseau interne de nœud à nœud pour les clusters Talos, provisionné dans la zone SDN `pvenet`, non routé sur les VLAN
 physiques. Codifié dans Pulumi : `projects/chezmoi.sh/src/infrastructure/pulumi/stack/proxmox/sdn.ts` (`pvenetZone`,
 `talosnetVnet`, `talosnetSubnet`). La procédure
-[Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox) garde la
+[Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox) garde la
 justification de conception et le chemin de migration vers `vxlan`.
 
 | Paramètre      | Valeur                                                                                                                                                                                                               |
@@ -149,7 +149,7 @@ justification de conception et le chemin de migration vers `vxlan`.
 Un VNet unique est partagé par tous les clusters : les `MachineClass` Omni sont des objets COSI partagés et non
 kustomizables, et les `patches[]` d'un template de cluster ne peuvent pas surcharger leur `providerdata` (où se trouve
 `additional_nics[].bridge`). Le trafic LoadBalancer externe reste isolé par cluster par les pools du VLAN 5. Détail dans
-l'[ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab).
+l'[ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab).
 
 ### Adresses de talosnet
 
@@ -363,11 +363,11 @@ dans son `.fw` (étape manuelle).
 
 ## Pour aller plus loin
 
-- [Réseau Reference](/chezmoidotsh/arcane/wiki/reference/Reseau-Reference) : topologie physique, double interface des nœuds Talos et SDN.
-- [Passerelles Et DNS Reference](/chezmoidotsh/arcane/wiki/reference/Passerelles-et-DNS-Reference) : Gateways `internal` et `external` et DNS associé.
-- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [Réseau Reference](/chezmoidotsh/arcane/wiki/Reseau-Reference) : topologie physique, double interface des nœuds Talos et SDN.
+- [Passerelles Et DNS Reference](/chezmoidotsh/arcane/wiki/Passerelles-et-DNS-Reference) : Gateways `internal` et `external` et DNS associé.
+- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : pourquoi le réseau est conçu ainsi.
-- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox) : création
+- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox) : création
   de la zone et du VNet.
-- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : où ces
+- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : où ces
   CIDR sont appliqués à un nouveau cluster.

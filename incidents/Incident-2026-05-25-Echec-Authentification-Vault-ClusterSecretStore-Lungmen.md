@@ -245,9 +245,9 @@ traversé le bootstrap sans jamais être validé. La chaîne de causes converge 
 
 ## Pour aller plus loin
 
-- [ADR-002](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao) : topologie des secrets OpenBao, dont les mounts par
+- [ADR-002](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao) : topologie des secrets OpenBao, dont les mounts par
   cluster utilisés par le backend d'authentification Kubernetes
-- [ADR-001](/chezmoidotsh/arcane/wiki/decisions/ADR-001-Gestion-Centralisee-des-Secrets) : décision de gestion centralisée des secrets à
+- [ADR-001](/chezmoidotsh/arcane/wiki/ADR-001-Gestion-Centralisee-des-Secrets) : décision de gestion centralisée des secrets à
   l'origine de la chaîne ESO → OpenBao
-- [Incident 2026-05-30 : PushSecrets 504 et NetworkPolicy Vault](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-PushSecrets-504-Vault-NetworkPolicy-Lungmen)
+- [Incident 2026-05-30 : PushSecrets 504 et NetworkPolicy Vault](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-PushSecrets-504-Vault-NetworkPolicy-Lungmen)
   : second mode de défaillance sur la même chaîne d'authentification

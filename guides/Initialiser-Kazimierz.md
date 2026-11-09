@@ -2,15 +2,15 @@
 
 Ce guide installe NixOS sur une instance OCI neuve, jusqu'à la passerelle Pangolin de `kazimierz.akn` : Pangolin, Gerbil
 et Traefik tournent et l'hôte a rejoint le tailnet. L'installation passe par `nixos-anywhere`, comme pour
-`rimbilliton.akn` (voir [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton)) ; ensuite, `mise run nixos:oci:update`
+`rimbilliton.akn` (voir [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton)) ; ensuite, `mise run nixos:oci:update`
 applique chaque modification.
 
 > [!WARNING]\
 > Vérifié contre le dépôt le 2026-10-11 ; les commandes n'ont pas été rejouées pour cette migration.
 
 L'hôte est passé d'Ubuntu, Ansible et Docker Compose à NixOS le 2026-10-10 :
-[l'archive de la migration](/chezmoidotsh/arcane/wiki/archives/Migration-de-Kazimierz-vers-NixOS) en garde la trace et
-l'[ADR-016](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) la décision.
+[l'archive de la migration](/chezmoidotsh/arcane/wiki/Migration-de-Kazimierz-vers-NixOS) en garde la trace et
+l'[ADR-016](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) la décision.
 
 > [!WARNING]\
 > `mise run nixos:oci:install` **repartitionne le volume de démarrage**, où vit l'état de Pangolin
@@ -94,7 +94,7 @@ propose d'en prendre une si elle manque ou date de plus de 24 h, puis demande `y
 `--kexec-extra-flags --kexec-syscall` (le noyau arm64 d'Oracle exige l'appel système historique `kexec_load`).
 
 Sur macOS, `nonix` ne peut pas monter directement le socket de l'agent SSH : voir l'encadré de
-[Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton#4-installer-nixos), qui s'applique tel quel.
+[Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton#4-installer-nixos), qui s'applique tel quel.
 
 `nixos-anywhere` ne peut pas détecter l'architecture cible : toujours passer le suffixe (`aarch64` ici). Si l'exécution
 échoue après l'étape kexec, l'instance exécute déjà l'installeur NixOS, où seul `root` existe : reprendre à l'étape du
@@ -106,7 +106,7 @@ nonix run github:nix-community/nixos-anywhere -- --flake .#kazimierz-akn-aarch64
   --extra-files extra --phases disko,install,reboot --target-host root@"$IP"
 ```
 
-Le tableau de [dépannage de l'installation de Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton#dépanner-linstallation) s'applique
+Le tableau de [dépannage de l'installation de Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton#dépanner-linstallation) s'applique
 tel quel. Pour répéter toute la procédure d'abord sur une VM de test Proxmox KVM :
 
 ```sh
@@ -155,7 +155,7 @@ l'efface s'il n'est pas restauré :
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Please login as the user ubuntu` en se connectant en `root`          | Les images Ubuntu d'OCI préfixent `/root/.ssh/authorized_keys` d'une restriction `command="echo 'Please login as the user ubuntu'..."`. Copier le `authorized_keys` de l'utilisateur `ubuntu` vers root avant `nixos-anywhere`, ou installer en `ubuntu@<ip>`.                                                                                                                                                                 |
 | `Too many authentication failures`                                    | Le sshd de l'hôte a `MaxAuthTries 3` ; un agent qui propose plusieurs clés l'épuise. Utiliser `IdentitiesOnly yes` (avec `-i <clé>`) ou un agent dédié qui ne contient que la bonne clé.                                                                                                                                                                                                                                       |
-| `Connection refused` sur le socket de l'agent depuis `nonix` (macOS)  | Le conteneur ne voit que l'agent de la session `launchd` : `launchctl setenv SSH_AUTH_SOCK ...` puis redémarrer OrbStack (voir l'[encadré macOS de Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton#4-installer-nixos)).                                                                                                                                                                                                                |
+| `Connection refused` sur le socket de l'agent depuis `nonix` (macOS)  | Le conteneur ne voit que l'agent de la session `launchd` : `launchctl setenv SSH_AUTH_SOCK ...` puis redémarrer OrbStack (voir l'[encadré macOS de Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton#4-installer-nixos)).                                                                                                                                                                                                                |
 | Tailscale ne s'enregistre pas, ou le nœud s'appelle `kazimierz-akn-1` | La `tailscaleAuthKey` (`TailnetKey` Pulumi, usage unique, 7 jours) est consommée par un premier boot : une installation refaite ou une vieille clé exige d'en générer une nouvelle avec `pulumi up --replace <urn de kazimierz-tailscale-key>`, puis de mettre à jour `tailscale_authkey` dans le fichier SOPS. Supprimer l'ancien nœud de la console Tailscale **avant** le premier boot, sinon il devient `kazimierz-akn-1`. |
 | `pulumi stack output` échoue ou vise la mauvaise stack                | La stack en service est `kazimierz_akn.live` : passer `--stack kazimierz_akn.live` (les tâches `nixos:*` le font déjà).                                                                                                                                                                                                                                                                                                        |
 
@@ -172,7 +172,7 @@ La tâche rafraîchit l'IP de liaison, puis lance
 `nixos-rebuild switch --flake .#kazimierz-akn-aarch64 --target-host root@kazimierz-akn`. `nixos-rebuild --rollback` sur
 l'hôte revient à la génération précédente. Il n'y a volontairement aucune mise à jour automatique : l'instance n'est pas
 encore supervisée et un rollback est difficile à faire proprement (voir
-l'[ADR-008](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz)). Rafraîchir les entrées avec
+l'[ADR-008](/chezmoidotsh/arcane/wiki/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz)). Rafraîchir les entrées avec
 `nonix flake update`, puis déployer.
 
 ## Historique
@@ -183,11 +183,11 @@ l'[ADR-008](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kuber
 
 ## Pour aller plus loin
 
-- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/guides/Initialiser-Rimbilliton) : le même schéma d'installation NixOS pour l'hôte Minecraft,
+- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton) : le même schéma d'installation NixOS pour l'hôte Minecraft,
   avec le dépannage de `nixos-anywhere`.
 - [Vue d'ensemble de `kazimierz.akn`](../../projects/kazimierz.akn/README.md) : rôle du VPS et architecture de la
   passerelle Pangolin.
-- [ADR-016](/chezmoidotsh/arcane/wiki/decisions/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : pourquoi NixOS remplace Ansible et Docker
+- [ADR-016](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : pourquoi NixOS remplace Ansible et Docker
   Compose.
-- [ADR-008](/chezmoidotsh/arcane/wiki/decisions/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) : pourquoi la passerelle reste hors de
+- [ADR-008](/chezmoidotsh/arcane/wiki/ADR-008-Ansible-plutot-que-Kubernetes-pour-Kazimierz) : pourquoi la passerelle reste hors de
   Kubernetes.

@@ -47,6 +47,6 @@ Le texte d'origine, en anglais, est figé à
 
 ## Pour aller plus loin
 
-- [ADR-005 Authentification OIDC par Envoy Gateway](/chezmoidotsh/arcane/wiki/decisions/ADR-005-Authentification-OIDC-par-Envoy-Gateway) :
+- [ADR-005 Authentification OIDC par Envoy Gateway](/chezmoidotsh/arcane/wiki/ADR-005-Authentification-OIDC-par-Envoy-Gateway) :
   la décision qui motivait cette procédure, dépréciée depuis (plus de `SecurityPolicy`, plus d'Envoy Gateway ni
   d'Authelia).

@@ -20,7 +20,7 @@ ses images alors que le PVC de stockage de Zot reposait sur Longhorn. Lors des r
 rompue et a provoqué des `ImagePullBackOff` en cascade sur tout le cluster.
 
 Kyverno a été retiré entièrement par le commit `8780c40f`, par mesure d'urgence. L'incident est documenté dans
-[l'incident du 2026-05-26](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya).
+[l'incident du 2026-05-26](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya).
 
 La question stratégique à laquelle cet ADR répond est la suivante : **comment imposer que toutes les images de
 conteneurs passent par le miroir OCI local, sans réintroduire un contrôleur d'admission à l'exécution capable de créer
@@ -202,9 +202,9 @@ mêmes politiques Rego, sans remplacer la couche de CI.
 
 ## Pour aller plus loin
 
-- [ADR-011 Pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/decisions/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git) :
+- [ADR-011 Pré-rendre les manifestes Kubernetes dans Git](/chezmoidotsh/arcane/wiki/ADR-011-Pre-rendre-les-Manifestes-Kubernetes-dans-Git) :
   le durcissement complémentaire de la chaîne d'approvisionnement, dont les `dist/` que conftest vérifie.
-- [Incident du 2026-05-26](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya) :
+- [Incident du 2026-05-26](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya) :
   l'incident qui a déclenché cette décision.
 - [Documentation des politiques OPA](https://github.com/chezmoidotsh/arcane/blob/main/catalog/opa/README.md) : les politiques et les règles en vigueur.
 - [conftest](https://www.conftest.dev/) : l'outil d'application des politiques sur les manifestes Kubernetes.

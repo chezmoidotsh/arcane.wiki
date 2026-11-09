@@ -27,9 +27,9 @@ d'exécution ni l'ACL de `vmbr1`.
   ([siderolabs/omni#2593](https://github.com/siderolabs/omni/issues/2593)). Un VNet par cluster imposerait un jeu de
   `MachineClass` par cluster, d'où un unique VNet. L'isolation du trafic LoadBalancer externe vient des pools `/29` par
   cluster sur le VLAN 5 (`eth0`), pas du VNet. Le détail est dans la note de révision du 2026-06-27 de
-  l'[ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab).
+  l'[ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab).
 - **Plan d'adressage de référence** : les noms de VNet, sous-réseaux, passerelles et options viennent de
-  l'[IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) (section « Proxmox SDN — talosnet VNet »). En cas d'écart avec cette page,
+  l'[IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) (section « Proxmox SDN — talosnet VNet »). En cas d'écart avec cette page,
   l'IPAM fait foi.
 - **Contraintes de nommage PVE 9** : les noms de zone et de VNet sont limités à 8 caractères alphanumériques, sans
   tiret. D'où `pvenet` et `talosnet` au lieu de `localnetwork` et `vnet-talos`. La zone s'est d'abord appelée `localnet`
@@ -51,11 +51,11 @@ Valeurs fixées par le plan d'adressage ; aucun choix n'est à faire à chaque e
 | --------------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Zone            | `pvenet` (type `simple`)                  | `pvenetZone` dans `sdn.ts`                                                                                      |
 | VNet            | `talosnet`                                | `talosnetVnet` dans `sdn.ts`                                                                                    |
-| Sous-réseau     | `10.128.0.0/24`, passerelle `10.128.0.1`  | `talosnetSubnet` dans `sdn.ts`, [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference)                                       |
+| Sous-réseau     | `10.128.0.0/24`, passerelle `10.128.0.1`  | `talosnetSubnet` dans `sdn.ts`, [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference)                                       |
 | Plage DHCP      | `10.128.0.10` à `10.128.0.250`            | `talosnetSubnet.dhcpRange`                                                                                      |
 | DNS distribué   | `10.128.0.3` (talosnet-dns, BIND)         | `talosnetSubnet.dhcpDnsServer`                                                                                  |
 | SNAT            | activé                                    | `talosnetSubnet.snat`                                                                                           |
-| Nœud            | `pve-01.pve.chezmoi.sh` (IP `10.0.0.11`)  | [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference)                                                                       |
+| Nœud            | `pve-01.pve.chezmoi.sh` (IP `10.0.0.11`)  | [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference)                                                                       |
 | Utilisateur PVE | `omni@pve`, rôle `PVESDNUser` (`SDN.Use`) | `omniSdnTalosnetAcl` dans `sdn.ts`                                                                              |
 | MTU             | `1450` sur `eth1` de chaque nœud Talos    | `catalog/omni/clustertemplates/base.yaml` ; non défini sur la zone ni sur le VNet (le défaut de PVE s'applique) |
 
@@ -80,8 +80,8 @@ Les objets suivants doivent exister (créés par Pulumi dans
 : l'utilisateur `omni@pve`, le pool `talos` et l'ACL de `/sdn/zones/localnetwork/vmbr1`. Cette procédure étend cette ACL
 sans la recréer.
 
-Lire aussi l'[ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab) et la table SDN de
-l'[IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) pour comprendre la conception à double interface (`eth0` = Cilium L2 sur le
+Lire aussi l'[ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab) et la table SDN de
+l'[IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) pour comprendre la conception à double interface (`eth0` = Cilium L2 sur le
 VLAN 5, `eth1` = trafic des nœuds sur le VNet SDN).
 
 ## Entrées requises
@@ -160,7 +160,7 @@ mise run pulumi:apply
 ```
 
 Sur le nœud de référence, les objets créés avant l'arrivée de Pulumi ont été importés plutôt que recréés, voir
-[Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources).
+[Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources).
 
 > [!IMPORTANT]\
 > Ne pas retirer `snat: true` du sous-réseau. Sans SNAT, les nœuds Talos (qui n'ont pas d'IP sur le VLAN 5) n'atteignent
@@ -416,7 +416,7 @@ VXLAN (`catalog/omni/clustertemplates/base.yaml`).
   VNet mais sur `eth1` dans les cluster templates Omni. Le prérequis « le pool et l'utilisateur sont créés par le
   provider Omni » est complété par leur déclaration Pulumi (`access/omni.ts`, `pools.ts`).
 - _2026-07-28_ : Zone, VNet, sous-réseau, ACL et application du SDN codifiés dans Pulumi (`stack/proxmox/sdn.ts`), selon
-  l'[ADR-014](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab).
+  l'[ADR-014](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab).
 - _2026-06-28_ : Appliquée sur PVE 9.2.3. Écarts PVE 9 : API SDN sous `/cluster/sdn/` ; noms de zone et de VNet limités
   à 8 caractères alphanumériques (`vnet-talos` devient `talosnet`) ; zone VXLAN impossible sans `--peers` ou `--fabric`,
   repli sur `simple` ; indicateur `--dhcp dnsmasq` explicite ; paquet `dnsmasq` à installer et `dnsmasq.service` nu à
@@ -430,13 +430,13 @@ VXLAN (`catalog/omni/clustertemplates/base.yaml`).
 
 ## Pour aller plus loin
 
-- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : la décision de conception à double interface et la justification du VNet unique.
-- [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) : plan d'adressage de référence, dont la section « Proxmox SDN — talosnet
+- [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) : plan d'adressage de référence, dont la section « Proxmox SDN — talosnet
   VNet ».
-- [Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources) :
+- [Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources) :
   importer des objets Proxmox existants dans l'état Pulumi.
-- [Désactiver le suivi de connexion des pools LB](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB) :
+- [Désactiver le suivi de connexion des pools LB](/chezmoidotsh/arcane/wiki/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB) :
   correctif conntrack lié au trafic des VIP sur `talosnet`.
-- [Migrer les nœuds Talos du VLAN 2 au VLAN 5](/chezmoidotsh/arcane/wiki/archives/MIGR-20260628-00-Migrer-les-Noeuds-Talos-du-VLAN-2-au-VLAN-5)
+- [Migrer les nœuds Talos du VLAN 2 au VLAN 5](/chezmoidotsh/arcane/wiki/MIGR-20260628-00-Migrer-les-Noeuds-Talos-du-VLAN-2-au-VLAN-5)
   : archive de la migration VLAN qui a précédé le SDN.

@@ -170,7 +170,7 @@ philosophie d'auto-hébergement du homelab fondée sur des outils natifs de Kube
 - **Écart assumé** : `postgres-security` n'est pas créé. OpenBao et Pocket-Id gardent chacun un cluster dédié sur
   `rhodes.akn`, pour isoler les composants les plus critiques.
 - **Non vérifié** : les ServiceMonitors Prometheus de la liste d'origine, la supervision passant par VictoriaMetrics
-  depuis l'[ADR-013](/chezmoidotsh/arcane/wiki/decisions/ADR-013-Observabilite-Centralisee-VictoriaMetrics-sur-LXC).
+  depuis l'[ADR-013](/chezmoidotsh/arcane/wiki/ADR-013-Observabilite-Centralisee-VictoriaMetrics-sur-LXC).
 - **Architecture** :
   - **`postgres-security` (amiya.akn), abandonné** : prévu pour l'authentification et la gestion des secrets critiques (par exemple
     `pocket-id`, `openbao`). Configuré avec 1 primaire et 1 réplica pour la haute disponibilité.
@@ -209,13 +209,13 @@ philosophie d'auto-hébergement du homelab fondée sur des outils natifs de Kube
 
 ## Pour aller plus loin
 
-- [ADR-007 Structure des projets et conventions de nommage](/chezmoidotsh/arcane/wiki/archives/ADR-007-Structure-des-Projets-et-Conventions-de-Nommage)
+- [ADR-007 Structure des projets et conventions de nommage](/chezmoidotsh/arcane/wiki/ADR-007-Structure-des-Projets-et-Conventions-de-Nommage)
   : les conventions de nommage des projets, dont celles des clusters.
 - [Chart mutualized-cnpg-databases](https://github.com/chezmoidotsh/arcane/blob/main/catalog/helm/mutualized-cnpg-databases/README.md) : le chart qui produit les
   clusters partagés `postgres-apps` et `postgres-apps-secured`.
-- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet)
+- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet)
   : la restauration d'un cluster partagé depuis ses sauvegardes.
-- [Rétablir un cluster CNPG au WAL plein](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein)
+- [Rétablir un cluster CNPG au WAL plein](/chezmoidotsh/arcane/wiki/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein)
   : le rétablissement d'un cluster dont le disque de WAL est saturé.
 - [Issue 661](https://github.com/chezmoidotsh/arcane/issues/661) : « Consolidate PostgreSQL databases into shared CNPG clusters », la stratégie d'allocation d'origine.
 - Références d'origine, sans lien dans le texte initial : documentation de la CRD `Database` de CloudNative-PG, documentation de la CRD `Cluster` de CloudNative-PG, documentation de l'isolation par schéma de PostgreSQL.

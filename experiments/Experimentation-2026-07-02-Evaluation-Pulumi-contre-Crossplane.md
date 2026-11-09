@@ -4,7 +4,7 @@ Cette expérience (EXP-2026-006, issue [#1089](https://github.com/chezmoidotsh/a
 le Pulumi Kubernetes Operator (v2.7.0) peuvent remplacer Crossplane, XRD personnalisées comprises, avec une fraction de
 l'empreinte. Le montage local fonctionne et les questions fonctionnelles et de sécurité sont tranchées ; la mesure
 d'empreinte, elle, n'a jamais été faite. L'expérience a alimenté
-l'[ADR-015](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi).
+l'[ADR-015](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi).
 
 Statut de l'époque : `IN_PROGRESS`, créée et dernière mise à jour le 2026-07-02.
 
@@ -216,7 +216,7 @@ exceptions.
   clusters, Unifi est le socle réseau). Donner à une charge dans un cluster des identifiants en écriture sur ce qui
   l'héberge crée un cycle de confiance : `Proxmox → héberge K8s → K8s gère Proxmox`. Une compromission dans ce cluster
   (le scénario npm ci-dessus) passerait de « un montage Vault » à « l'hyperviseur physique ». L'intégration Proxmox
-  CSI/CCM existante ([expérience](/chezmoidotsh/arcane/wiki/experiments/Experimentation-2026-06-17-Proxmox-CSI-et-CCM)) accepte une version de ce risque,
+  CSI/CCM existante ([expérience](/chezmoidotsh/arcane/wiki/Experimentation-2026-06-17-Proxmox-CSI-et-CCM)) accepte une version de ce risque,
   mais avec un token limité à la lecture et à l'attachement ; gérer VM, stockage et SDN en IaC serait un identifiant
   bien plus large sur l'hyperviseur qui héberge l'exécuteur. Tout faire à la main violerait la règle non négociable «
   déclaratif et versionné » ; la piste est d'exécuter cet IaC hors de tout cluster hébergé par Proxmox (par exemple une
@@ -255,15 +255,15 @@ Suites ouvertes depuis cette expérience :
 > S3 Garage (`backend.url` de `projects/chezmoi.sh/src/infrastructure/pulumi/Pulumi.yaml`), et
 > `catalog/pulumi/components/` contient un composant `cluster-vault`. Les stacks s'exécutent en local ; aucune ressource
 > `Stack` n'apparaît dans `projects/`, comme le constate
-> l'[ADR-015](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi). Le répertoire `catalog/pulumi/sdks/` ne contient
+> l'[ADR-015](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi). Le répertoire `catalog/pulumi/sdks/` ne contient
 > pas de SDK Garage, Omni ni Pocket-Id ; le statut des issues #1092 à #1095 n'a pas été vérifié. `amiya.akn` n'existe
 > plus dans `projects/`.
 
 ## Pour aller plus loin
 
-- [ADR-015 Migrer Crossplane Vers Pulumi](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi) : la décision alimentée
+- [ADR-015 Migrer Crossplane Vers Pulumi](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi) : la décision alimentée
   par cette expérience.
-- [Expérience Proxmox CSI et CCM](/chezmoidotsh/arcane/wiki/experiments/Experimentation-2026-06-17-Proxmox-CSI-et-CCM) : le précédent sur le risque d'un
+- [Expérience Proxmox CSI et CCM](/chezmoidotsh/arcane/wiki/Experimentation-2026-06-17-Proxmox-CSI-et-CCM) : le précédent sur le risque d'un
   jeton Proxmox dans un cluster.
 - [Issue #1089](https://github.com/chezmoidotsh/arcane/issues/1089) : l'évaluation d'origine ;
   [Pulumi Kubernetes Operator](https://github.com/pulumi/pulumi-kubernetes-operator) et

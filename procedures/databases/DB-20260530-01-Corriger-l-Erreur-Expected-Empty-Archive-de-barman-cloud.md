@@ -4,8 +4,8 @@ Cette procédure débloque l'archivage WAL d'un cluster CloudNative-PG que `barm
 l'erreur `Expected empty archive` : le dossier `serverName` du bucket S3 contient déjà des données, l'archivage échoue
 donc en continu et les WAL s'accumulent jusqu'à saturer le PVC WAL. Elle déplace ce dossier vers un suffixe `.bak`,
 vérifie que l'archivage repart, puis déclenche une sauvegarde. Elle découle de l'incident
-[CNPG WAL PVC saturation](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured). Si le PVC WAL est déjà
-plein, rétablir d'abord le cluster avec [DB-20260530-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein).
+[CNPG WAL PVC saturation](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured). Si le PVC WAL est déjà
+plein, rétablir d'abord le cluster avec [DB-20260530-00](/chezmoidotsh/arcane/wiki/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein).
 
 > [!WARNING]\
 > Procédure vérifiée contre le dépôt le 2026-10-11 ; ses commandes n'ont pas été rejouées sur un cluster.
@@ -37,7 +37,7 @@ Les accès suivants sont également nécessaires :
 - accès en lecture au namespace du cluster CNPG (`databases` sur `lungmen.akn`) ;
 - accès en écriture au bucket S3 (identifiants dans le secret `cnpg-backup-credentials` du namespace du cluster) ;
 - un cluster dont les Pods sont `Running` : un PVC WAL plein se traite d'abord avec
-  [DB-20260530-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein).
+  [DB-20260530-00](/chezmoidotsh/arcane/wiki/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein).
 
 ## Entrées requises
 
@@ -221,7 +221,7 @@ configuration suivante est retenue :
 Cette configuration est en place sur `lungmen.akn`
 (`projects/lungmen.akn/src/apps/databases/postgres-apps-secured.helmvalues.yaml`, `apps-secured.scheduledbackup.yaml`).
 Le raisonnement complet est dans
-[l'incident d'origine](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured).
+[l'incident d'origine](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured).
 
 ## Historique
 
@@ -232,11 +232,11 @@ Le raisonnement complet est dans
 
 ## Pour aller plus loin
 
-- [DB-20260530-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein) : rétablir un cluster dont le PVC WAL est
+- [DB-20260530-00](/chezmoidotsh/arcane/wiki/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein) : rétablir un cluster dont le PVC WAL est
   plein, à faire avant celle-ci si les Pods ne démarrent pas.
-- [Incident CNPG WAL PVC saturation](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured) : l'incident
+- [Incident CNPG WAL PVC saturation](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured) : l'incident
   d'origine, avec la chronologie et l'analyse de cause racine.
-- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : reconstruction
+- [Restaurer CNPG depuis le stockage objet](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : reconstruction
   d'un cluster depuis une sauvegarde, si le rétablissement échoue.
 - [Skill cnpg-backup](https://github.com/chezmoidotsh/arcane/blob/main/.agents/skills/cnpg-backup/SKILL.md) : scripts de sauvegarde et de vérification utilisés
   à l'étape 5.

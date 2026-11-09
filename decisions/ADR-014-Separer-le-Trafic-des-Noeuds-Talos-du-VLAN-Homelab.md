@@ -59,7 +59,7 @@ L2 de Cilium sur le VLAN Homelab partagé où les appareils de la maison les att
 - **Surcoût VXLAN acceptable** : un en-tête de 50 octets sur un lien de 1 Gbit/s, avec une bande passante inter-nœuds de
   homelab généralement inférieure à 100 Mbit/s, est négligeable.
 - **Déclaratif et versionné** : règles GitOps n°1 et n°2 ; la topologie réseau doit être capturée dans le code (ce
-  document et [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference)), pas seulement dans l'état d'une interface graphique.
+  document et [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference)), pas seulement dans l'état d'une interface graphique.
 
 ### Contraintes
 
@@ -112,7 +112,7 @@ fonctionner quand les VM des clusters sont réparties sur plusieurs hôtes physi
 `--fabric`, qui exigent tous deux de nommer l'adresse d'au moins un autre nœud Proxmox, alors que le homelab n'a que
 `pve-01`. Ce n'est ni une préférence molle ni un arbitrage coût/bénéfice : l'appel d'API de création de la zone échoue
 catégoriquement. `vxlan` ne peut pas être choisi sur ce matériel aujourd'hui, sans exception. La
-[procédure INF-20260627-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox#migrer-de-simple-à-vxlan-quand-un-second-nœud-proxmox-rejoint-le-cluster)
+[procédure INF-20260627-00](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox#migrer-de-simple-à-vxlan-quand-un-second-nœud-proxmox-rejoint-le-cluster)
 décrit la migration à exécuter quand un second nœud arrive et que cette option redevient viable.
 
 - `+` Le domaine L2 du VNet peut s'étendre sur plusieurs hôtes Proxmox, ce qui devient indispensable dès qu'il y a plus
@@ -142,7 +142,7 @@ vers l'option 2 (`vxlan`) le jour où un second nœud est ajouté : cette option
 elle est ce que le matériel actuel permet. La zone, le VNet et le sous-réseau sont codifiés dans Pulumi
 (`projects/chezmoi.sh/src/infrastructure/pulumi/stack/proxmox/sdn.ts`), ce qui a remplacé les étapes manuelles
 `pvesh`/`pveum` que la
-[procédure INF-20260627-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox) documentait à
+[procédure INF-20260627-00](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox) documentait à
 l'origine. PVE 9 limite aussi les noms de VNet à 8 caractères alphanumériques : le `vnet-talos` prévu initialement
 s'appelle donc `talosnet`.
 
@@ -190,7 +190,7 @@ sur l'UDM Pro. Entre 2 et 3, le choix n'est pas vraiment un arbitrage : l'option
 Proxmox unique actuel, donc l'option 3 est la seule sur la table tant que cela ne change pas.
 
 La surface d'exploitation du SDN est un compromis accepté. Le SDN est géré de façon déclarative dans Pulumi
-(`stack/proxmox/sdn.ts`) et documenté dans [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference). Le provider d'infrastructure Omni
+(`stack/proxmox/sdn.ts`) et documenté dans [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference). Le provider d'infrastructure Omni
 gère automatiquement le rattachement au VNet lors du provisionnement des VM.
 
 **Isolation L2 sans dépendance à l'UDM Pro.** La contrainte fondamentale est que la configuration de l'UDM Pro passe par
@@ -224,7 +224,7 @@ d'administration des nœuds au VLAN 5.
 - (+) Le domaine de broadcast ARP du VLAN 5 ne porte que les annonces LB de Cilium, pas le trafic de nœud des clusters.
 - (+) Les IP de nœud sont stables d'un redémarrage à l'autre (baux DHCP stables par MAC du dnsmasq du SDN).
 - (+) La topologie réseau est entièrement documentée et reproductible (cet ADR et
-  [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference)).
+  [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference)).
 - (+) Tous les clusters partagent un seul manifeste d'installation de Cilium : le supernet de CIDR de pods
   `172.30.0.0/16` est défini comme `ipv4NativeRoutingCIDR` (`catalog/talos/manifests/cilium/`). C'est un **prérequis de
   ClusterMesh** : Cilium ne fait pas de SNAT pour les destinations du supernet, de sorte que le trafic de pods
@@ -235,7 +235,7 @@ d'administration des nœuds au VLAN 5.
   `172.31.0.10` partout) au lieu de `/19` propres à chaque cluster. C'est compatible avec ClusterMesh : Cilium résout
   les ClusterIP sur le nœud source par eBPF, si bien qu'elles ne traversent jamais le lien inter-clusters. Les CIDR de
   pods restent uniques par cluster (obligatoire). Voir le tableau des prérequis ClusterMesh dans
-  [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference).
+  [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference).
 
 ### Négatives
 
@@ -251,7 +251,7 @@ d'administration des nœuds au VLAN 5.
 - (-) Un service terminé en espace utilisateur sur `eth0` (par exemple l'Envoy embarqué de la Gateway API) exige une
   exception conntrack au niveau de l'hôte `pve-01` pour être joignable par de vrais clients externes ; voir l'entrée du
   2026-07-30 de l'évolution de la décision et la
-  [procédure INF-20260730-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB).
+  [procédure INF-20260730-00](/chezmoidotsh/arcane/wiki/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB).
 
 ### Neutres
 
@@ -279,7 +279,7 @@ d'administration des nœuds au VLAN 5.
   `ifreload -a`, déclenché par chaque future application du SDN). Cela ne change ni la décision ni les compromis de cet
   ADR : `eth0` sans IP n'a jamais été le problème, et le correctif vit entièrement sur `pve-01`, hors de la
   configuration de Talos et de Cilium. Cause racine complète et correctif :
-  [procédure INF-20260730-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB).
+  [procédure INF-20260730-00](/chezmoidotsh/arcane/wiki/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB).
 - **2026-07-28** : **Codifié dans Pulumi** : la zone, le VNet, le sous-réseau et l'ACL que INF-20260627-00 provisionnait
   à la main sont désormais déclarés dans `projects/chezmoi.sh/src/infrastructure/pulumi/stack/proxmox/sdn.ts`, ce qui
   remplace la recette manuelle `pvesh create`/`pveum acl modify` pour les futures recréations de cluster. Même zone
@@ -342,7 +342,7 @@ d'administration des nœuds au VLAN 5.
   de `pve-01` abandonnait la réponse comme `ctstate INVALID`, en raison d'une zone conntrack différente entre le chemin
   pontée de la requête et le chemin routé de la réponse. Corrigé par une exception `NOTRACK` sur `pve-01`, documentée
   dans la
-  [procédure INF-20260730-00](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB).
+  [procédure INF-20260730-00](/chezmoidotsh/arcane/wiki/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB).
   Aucun changement de la décision ni de ses compromis ; voir la nouvelle entrée de l'évolution de la décision et les
   conséquences négatives mises à jour.
 - **2026-07-28** : **CLARIFICATION** : l'ancienne « option 2 » unique est scindée en deux : l'**option 2** (Proxmox SDN
@@ -368,7 +368,7 @@ d'administration des nœuds au VLAN 5.
   nœuds par cluster est sacrifiée au profit d'un catalogue de `MachineClass` partagé simple ; l'isolation des LB
   externes par cluster est conservée par les pools LB du VLAN 5.
 - **2026-06-27** : **FEATURE** : ADR initial documentant la conception réseau V1 (une carte, un cluster) et V2 (double
-  carte et Proxmox SDN VXLAN, multi-cluster). Créé en même temps que [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) et
+  carte et Proxmox SDN VXLAN, multi-cluster). Créé en même temps que [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) et
   [`topology.d2`](../assets/network/topology.d2), qui forment la référence réseau complète.
 
 ---
@@ -381,16 +381,16 @@ d'administration des nœuds au VLAN 5.
   bloquante.
 - [Implémentation Pulumi](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/src/infrastructure/pulumi/stack/proxmox/sdn.ts) : la zone, le VNet
   et le sous-réseau du SDN.
-- [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) : le plan d'adressage (VLAN, pools LB Cilium, `talosnet`, CIDR Kubernetes).
-- [Référence réseau](/chezmoidotsh/arcane/wiki/reference/Reseau-Reference) : la topologie réseau du homelab.
+- [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) : le plan d'adressage (VLAN, pools LB Cilium, `talosnet`, CIDR Kubernetes).
+- [Référence réseau](/chezmoidotsh/arcane/wiki/Reseau-Reference) : la topologie réseau du homelab.
 - [Diagramme de topologie réseau](https://github.com/chezmoidotsh/arcane/blob/main/docs/assets/network/topology.d2) : la source D2 du schéma de la topologie.
-- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260627-00-Provisionner-le-SDN-Proxmox) : la
+- [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox) : la
   procédure d'origine et la migration de `simple` vers `vxlan`.
-- [Désactiver le suivi de connexion des pools LB](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB)
+- [Désactiver le suivi de connexion des pools LB](/chezmoidotsh/arcane/wiki/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB)
   : le correctif `NOTRACK` sur `pve-01`.
-- [Migrer les nœuds Talos du VLAN 2 au VLAN 5](/chezmoidotsh/arcane/wiki/archives/MIGR-20260628-00-Migrer-les-Noeuds-Talos-du-VLAN-2-au-VLAN-5)
+- [Migrer les nœuds Talos du VLAN 2 au VLAN 5](/chezmoidotsh/arcane/wiki/MIGR-20260628-00-Migrer-les-Noeuds-Talos-du-VLAN-2-au-VLAN-5)
   : la migration archivée qui a précédé cette topologie.
-- [ADR-013 Observabilité centralisée VictoriaMetrics sur LXC](/chezmoidotsh/arcane/wiki/decisions/ADR-013-Observabilite-Centralisee-VictoriaMetrics-sur-LXC)
+- [ADR-013 Observabilité centralisée VictoriaMetrics sur LXC](/chezmoidotsh/arcane/wiki/ADR-013-Observabilite-Centralisee-VictoriaMetrics-sur-LXC)
   : dépend du réseau LXC du VLAN 5 et des règles de pare-feu de pve-exporter décrites ici.
 - [Proxmox SDN](https://pve.proxmox.com/wiki/Setup_Simple_Zone_With_SNAT_and_DHCP) : documentation de la zone simple
   avec SNAT et DHCP.

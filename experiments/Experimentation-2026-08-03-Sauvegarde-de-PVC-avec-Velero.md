@@ -49,7 +49,7 @@ kind cluster "velero-poc"
 ```
 
 MinIO remplace Garage (utilisé par
-l'[expérience Pulumi/Crossplane](/chezmoidotsh/arcane/wiki/experiments/Experimentation-2026-07-02-Evaluation-Pulumi-contre-Crossplane)) parce que la cible
+l'[expérience Pulumi/Crossplane](/chezmoidotsh/arcane/wiki/Experimentation-2026-07-02-Evaluation-Pulumi-contre-Crossplane)) parce que la cible
 réelle de #1054 est « MinIO existant ou Backblaze B2 » : garder le même backend garde `s3ForcePathStyle` et la région
 représentatifs.
 
@@ -163,7 +163,7 @@ kubectl patch pv ... --type json -p '[{"op": "remove", "path": "/spec/claimRef"}
 ```
 
 Sur l'infrastructure réelle, ce contournement ne s'applique pas : les PV provisionnés par `proxmox-csi-plugin` sont
-typés CSI (confirmé par l'[expérience CSI/CCM](/chezmoidotsh/arcane/wiki/experiments/Experimentation-2026-06-17-Proxmox-CSI-et-CCM)), donc l'exclusion
+typés CSI (confirmé par l'[expérience CSI/CCM](/chezmoidotsh/arcane/wiki/Experimentation-2026-06-17-Proxmox-CSI-et-CCM)), donc l'exclusion
 `hostPath` ne se déclenche jamais. C'est un artefact du bac à sable kind.
 
 ### Postgres exige la propriété des fichiers, pas seulement l'accès par groupe
@@ -221,7 +221,7 @@ réelle de la stratégie).
 
 ## Pour aller plus loin
 
-- [Procedure BKP-20260805-00 Restaurer un PVC Velero sous GitOps](/chezmoidotsh/arcane/wiki/procedures/backups/BKP-20260805-00-Restaurer-un-PVC-Velero-sous-GitOps)
+- [Procedure BKP-20260805-00 Restaurer un PVC Velero sous GitOps](/chezmoidotsh/arcane/wiki/BKP-20260805-00-Restaurer-un-PVC-Velero-sous-GitOps)
   : la restauration en production, née de cette expérience.
 - [Code de l'expérience](https://github.com/chezmoidotsh/arcane/blob/main/docs/experiments/20260803-velero-pvc-backup/README.md) : manifests et scripts du bac à sable.
-- [Expérience CSI/CCM Proxmox](/chezmoidotsh/arcane/wiki/experiments/Experimentation-2026-06-17-Proxmox-CSI-et-CCM) : précédent sur le typage CSI des PV.
+- [Expérience CSI/CCM Proxmox](/chezmoidotsh/arcane/wiki/Experimentation-2026-06-17-Proxmox-CSI-et-CCM) : précédent sur le typage CSI des PV.

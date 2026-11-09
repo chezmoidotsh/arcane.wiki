@@ -2,8 +2,8 @@
 
 Cette page décrit les deux Gateways Cilium de chaque cluster (`external` et `internal`) et les deux autorités DNS qui
 répondent pour `*.chezmoi.sh` selon la position du client. Elle sert à savoir quelle Gateway et quel DNS interviennent
-pour un nom d'hôte donné. Les plages d'adresses (pools, VIP, DNS) sont dans [IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference), la
-topologie dans [Réseau Reference](/chezmoidotsh/arcane/wiki/reference/Reseau-Reference).
+pour un nom d'hôte donné. Les plages d'adresses (pools, VIP, DNS) sont dans [IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference), la
+topologie dans [Réseau Reference](/chezmoidotsh/arcane/wiki/Reseau-Reference).
 
 > [!WARNING]\
 > Vérifiée contre le dépôt le 2026-10-11 ; l'état réel des clusters n'a pas été revérifié.
@@ -19,7 +19,7 @@ topologie dans [Réseau Reference](/chezmoidotsh/arcane/wiki/reference/Reseau-Re
 | `external` | Réseau domestique (VLAN 2 vers VLAN 5)       | Pool `external` : attrape tout service sans le label `io.cilium/lb-ipam-pool=internal` | `external`                           |
 | `internal` | Talosnet uniquement (nœuds Talos, hôtes SDN) | Pool `internal` : réservé aux services portant ce label                                | `internal`                           |
 
-Les blocs d'adresses de chaque pool sont dans [IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference).
+Les blocs d'adresses de chaque pool sont dans [IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference).
 
 | Cluster       | Listeners `external`                              | Listeners `internal`                       | Routes attachées à `internal`          |
 | ------------- | ------------------------------------------------- | ------------------------------------------ | -------------------------------------- |
@@ -44,7 +44,7 @@ Règles de fonctionnement :
 | `internal` (talosnet)       | `talosnet-dns` (BIND, `dns.talosnet.chezmoi.sh`) | `external-dns-bind` (RFC2136 + TSIG), `--gateway-label-filter=external-dns.chezmoi.sh/zone in (internal)`    | Tout client utilisant le DNS fourni par le DHCP talosnet    |
 | `external` (LAN domestique) | UniFi (UDM Pro, API via webhook)                 | `external-dns-unifi` (provider webhook), `--gateway-label-filter=external-dns.chezmoi.sh/zone in (external)` | Clients du LAN domestique et tout nœud n'utilisant pas BIND |
 
-Les adresses de `talosnet-dns` et de l'UDM Pro sont dans [IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference).
+Les adresses de `talosnet-dns` et de l'UDM Pro sont dans [IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference).
 
 ### Paramètres des instances external-dns
 
@@ -93,15 +93,15 @@ exemple les LXC du VLAN 5) ne voient jamais les réponses de BIND.
     route de `lungmen.akn` ne l'est. La route `argocd` n'est attachée qu'à `external`.
   - Ajouté : listeners de chaque Gateway (`*.akn.chezmoi.sh` côté `rhodes.akn`, `*.lab.chezmoi.sh` côté `lungmen.akn`),
     absents de l'ancienne version.
-  - Retiré : les valeurs d'adressage (pools, VIP, adresses DNS), désormais dans [IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference). Les
+  - Retiré : les valeurs d'adressage (pools, VIP, adresses DNS), désormais dans [IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference). Les
     VIP citées par l'issue ne sont pas vérifiables depuis le dépôt.
   - Non revérifié : l'état réel des clusters.
 
 ## Pour aller plus loin
 
-- [IPAM Reference](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) : pools de Load Balancer, adresses de `talosnet-dns` et de l'UDM Pro.
-- [Réseau Reference](/chezmoidotsh/arcane/wiki/reference/Reseau-Reference) : topologie et vue d'ensemble du réseau.
-- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/decisions/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
+- [IPAM Reference](/chezmoidotsh/arcane/wiki/IPAM-Reference) : pools de Load Balancer, adresses de `talosnet-dns` et de l'UDM Pro.
+- [Réseau Reference](/chezmoidotsh/arcane/wiki/Reseau-Reference) : topologie et vue d'ensemble du réseau.
+- [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
   : justification du découpage réseau (double NIC et zone SDN `simple`).
 - [talosnet-dns](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/src/infrastructure/proxmox/lxc/talosnet-dns/README.md) : construction et mise
   à jour du LXC BIND.

@@ -2,7 +2,7 @@
 
 `lungmen.akn` est provisionné de bout en bout par [Sidero Omni](https://omni.siderolabs.com), sans création manuelle de
 VM ni `talosctl`. Ce guide donne les paramètres propres à `lungmen.akn` et ses écarts avec la
-[procédure générique de création d'un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni),
+[procédure générique de création d'un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni),
 dont `lungmen.akn` est l'exemple concret (voir aussi [`catalog/omni/README.md`](../../catalog/omni/README.md)).
 
 > [!WARNING]\
@@ -45,7 +45,7 @@ sans Longhorn.
 | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Nom du cluster        | `lungmen-akn`                                                                                                                             |
 | Fichier de template   | [`src/infrastructure/omni/lungmen.clustertemplate.yaml`](../../projects/lungmen.akn/src/infrastructure/omni/lungmen.clustertemplate.yaml) |
-| CIDR de Pod (ADR-014) | `172.30.32.0/19` (cluster ID 2, voir l'[IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference))                                                            |
+| CIDR de Pod (ADR-014) | `172.30.32.0/19` (cluster ID 2, voir l'[IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference))                                                            |
 | CIDR de Service / DNS | `172.31.0.0/19` / `172.31.0.10` (communs à tous les clusters, à ne pas modifier)                                                          |
 | Control plane         | `c1.minimal` × 1                                                                                                                          |
 | Workers               | `w1.large` × 3                                                                                                                            |
@@ -62,7 +62,7 @@ modifient donc directement dans le template.
   d'`omnictl`).
 - Un accès authentifié à Omni (`omnictl`).
 - Un accès à l'ArgoCD de `rhodes.akn` (le hub GitOps) pour l'enregistrement du cluster, voir la
-  [topologie hub et spoke](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#topologie-gitops-hub-et-spoke).
+  [topologie hub et spoke](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#topologie-gitops-hub-et-spoke).
 
 Les machine classes sont des ressources COSI communes, hors du template de cluster, perdues si Omni est réinitialisé :
 `mise run omni:machineclass:apply`, depuis la racine du dépôt, les recrée.
@@ -76,7 +76,7 @@ Suivre la procédure générique avec le tableau d'identité ci-dessus. Pour `lu
 - **Accessibilité du SHA** (étape 4) : à vérifier avant la synchronisation si le SHA des manifests de bootstrap du
   template a changé.
 - **Application du template** (étape 6) : `omnictl cluster template sync`, détaillé à
-  l'[étape 6 de la procédure](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#étape-6--appliquer-le-template-de-cluster).
+  l'[étape 6 de la procédure](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#étape-6--appliquer-le-template-de-cluster).
 - **Identité Proxmox CCM/CSI** (étape 9) : ce n'est pas une étape manuelle. La stack Pulumi du projet
   ([`src/infrastructure/pulumi/stack/proxmox.ts`](../../projects/lungmen.akn/src/infrastructure/pulumi/stack/proxmox.ts))
   la livre ; elle s'applique quand le cluster est `Ready`, avant le déploiement de
@@ -85,7 +85,7 @@ Suivre la procédure générique avec le tableau d'identité ci-dessus. Pour `lu
   ApplicationSets d'ArgoCD prennent en charge tout `dist/apps/` et le reste de `dist/infrastructure/kubernetes/` (voir
   le [README du projet](https://github.com/chezmoidotsh/arcane/blob/main/projects/lungmen.akn/README.md#usage-and-development)).
 - **Liste de validation** CNI/CSI/CCM : la dérouler dans la procédure générique
-  ([liste de validation](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#liste-de-validation))
+  ([liste de validation](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni#liste-de-validation))
   avant d'ouvrir le cluster au trafic applicatif.
 
 ## Après l'amorçage
@@ -105,9 +105,9 @@ Suivre la procédure générique avec le tableau d'identité ci-dessus. Pour `lu
 
 ## Pour aller plus loin
 
-- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : la
+- [Créer un cluster Talos avec Omni](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni) : la
   procédure générique dont ce guide est l'exemple concret.
 - [Catalogue Omni](https://github.com/chezmoidotsh/arcane/blob/main/catalog/omni/README.md) : templates de base et machine classes partagés.
 - [README de `lungmen.akn`](../../projects/lungmen.akn/README.md) : services, développement et reprise après sinistre du
   cluster.
-- [IPAM](/chezmoidotsh/arcane/wiki/reference/IPAM-Reference) : allocation des CIDR de Pod par cluster.
+- [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) : allocation des CIDR de Pod par cluster.

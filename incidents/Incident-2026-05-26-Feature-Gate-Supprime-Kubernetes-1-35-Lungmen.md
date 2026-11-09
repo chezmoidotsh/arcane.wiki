@@ -254,7 +254,7 @@ manquant a laissé un flag non reconnu atteindre le binaire en cours d'exécutio
 
 ## Pour aller plus loin
 
-- [Mettre à jour Kubernetes avec Omni](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260525-01-Mettre-a-Jour-Kubernetes-avec-Omni)
+- [Mettre à jour Kubernetes avec Omni](/chezmoidotsh/arcane/wiki/INF-20260525-01-Mettre-a-Jour-Kubernetes-avec-Omni)
   : la procédure qui reprend la pré-vérification des feature gates issue de cet incident.
-- [Mettre à jour Talos avec Omni](/chezmoidotsh/arcane/wiki/procedures/infrastructure/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) : la
+- [Mettre à jour Talos avec Omni](/chezmoidotsh/arcane/wiki/INF-20260525-00-Mettre-a-Jour-Talos-avec-Omni) : la
   mise à jour de Talos, à faire d'abord si la version cible de Kubernetes l'exige.

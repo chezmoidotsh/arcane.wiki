@@ -3,17 +3,17 @@
 Ce guide restaure l'état de Pocket-Id sur un **nouveau** cluster Kubernetes, après la perte et la reconstruction de
 `rhodes.akn`, le cluster qui l'héberge. À la fin, la base CNPG de Pocket-Id est restaurée depuis son backup S3, le Pod
 `pocket-id-server` tourne et `auth.chezmoi.sh` sert les connexions. Le guide d'ensemble
-[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) donne les prérequis et la place de cette étape dans la chaîne de reprise.
+[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) donne les prérequis et la place de cette étape dans la chaîne de reprise.
 
 > [!WARNING]\
 > Brouillon traduit, non validé : la refonte du plan de reprise est suivie dans
 > [l'issue 1109](https://github.com/chezmoidotsh/arcane/issues/1109). Vérifié contre le dépôt le 2026-10-11 ; les
 > commandes n'ont pas été rejouées sur les clusters pour cette migration.
 
-Contrairement à [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao), la reprise de Pocket-Id est simple : pas de HSM, pas de seal
+Contrairement à [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao), la reprise de Pocket-Id est simple : pas de HSM, pas de seal
 à déverrouiller, pas de dépendance circulaire pour l'accès admin. Restaurer sa base et son secret d'application suffit
 pour qu'il serve de nouveau les connexions. La reprise admin d'OpenBao ne dépend plus de Pocket-Id (le root token
-fonctionne seul, voir [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao)) : les deux restaurations sont indépendantes et se font
+fonctionne seul, voir [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao)) : les deux restaurations sont indépendantes et se font
 dans n'importe quel ordre. Ce guide reste séparé parce que sa forme (ni HSM ni seal) prêterait à confusion dans celui
 d'OpenBao.
 
@@ -23,7 +23,7 @@ d'OpenBao.
 > s'enregistrent ni ne s'authentifient en HTTP simple ou via un port-forward. Si la Gateway ou cert-manager ne sont pas
 > encore prêts sur le nouveau cluster, la vérification de l'étape 4 passe via un port-forward, mais la connexion par
 > passkey reste impossible jusqu'à ce que le HTTPS fonctionne. Cela bloque alors la vérification du SSO Pocket-Id vers
-> OpenBao (étape 8 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes)).
+> OpenBao (étape 8 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes)).
 
 ## Avant de commencer
 
@@ -34,8 +34,8 @@ provisionne tous. Les tâches `dr:pocket-id:*` utilisées plus bas sont définie
 Accès et état requis :
 
 - Le nouveau cluster est monté jusqu'à CNI, CSI et CCM (voir
-  [OMNI-20260721-00](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni)), avec l'opérateur
-  CNPG, le plugin `barman-cloud.cloudnative-pg.io` et ESO déployés (étape 2 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes)).
+  [OMNI-20260721-00](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni)), avec l'opérateur
+  CNPG, le plugin `barman-cloud.cloudnative-pg.io` et ESO déployés (étape 2 de [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes)).
   ArgoCD et OpenBao ne sont pas nécessaires : aucun secret de Pocket-Id ne vient du vrai Vault, seulement du `Generator`
   local d'ESO et de la stack Pulumi du dépôt (étape 1).
 - Une `SOPS_AGE_KEY_FILE` valide (via `mise install` et l'environnement du dépôt) pour déchiffrer les secrets de
@@ -56,7 +56,7 @@ export CLUSTER_CONTEXT=<contexte kubectl du nouveau cluster>   # ex. admin@rhode
 ### 1. Restaurer les secrets d'amorçage du namespace `pocket-id`
 
 Le namespace `pocket-id` et le secret `cnpg-backup-credentials` existent déjà (étape 3 de
-[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes)) : `cnpg-backup-credentials` est un `Secret` créé par la stack Pulumi
+[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes)) : `cnpg-backup-credentials` est un `Secret` créé par la stack Pulumi
 (`projects/rhodes.akn/src/infrastructure/pulumi/stack/cloudnative-pg.ts`). Il reste deux secrets, dont aucun ne vient de
 Vault (Pocket-Id n'a aucune dépendance à Vault, par conception) :
 
@@ -81,7 +81,7 @@ kubectl --context ${CLUSTER_CONTEXT} get secrets -n pocket-id
 ### 2. Restaurer le cluster CNPG de Pocket-Id
 
 Suivre en entier la procédure
-[DB-20260723-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet), avec :
+[DB-20260723-00](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet), avec :
 
 ```sh
 export NAMESPACE=pocket-id
@@ -133,7 +133,7 @@ curl -sI https://auth.chezmoi.sh/ | head -1
 ```
 
 Pour valider la connexion par passkey, préférer l'override `/etc/hosts` décrit dans
-[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) : un port-forward confirme que l'application est saine, mais pas la connexion
+[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) : un port-forward confirme que l'application est saine, mais pas la connexion
 par passkey (voir l'encadré plus haut).
 
 ```sh
@@ -145,7 +145,7 @@ curl -sI http://localhost:8080/ | head -1
 Ce test confirme que la base et le secret d'application de Pocket-Id sont correctement restaurés : l'interface de
 connexion, les comptes utilisateurs et les clients OIDC enregistrés vivent tous dans la base CNPG restaurée à l'étape 2.
 La vérification du SSO vers OpenBao (Pocket-Id y est un fournisseur, pas une propriété de Pocket-Id) est à l'étape 8 de
-[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) et n'est pas répétée ici.
+[Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) et n'est pas répétée ici.
 
 ## Vérifier le résultat
 
@@ -186,9 +186,9 @@ La vérification du SSO vers OpenBao (Pocket-Id y est un fournisseur, pas une pr
 
 ## Pour aller plus loin
 
-- [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Rhodes) : le guide d'ensemble de la reprise de `rhodes.akn`, dont cette étape fait
+- [Restaurer Rhodes](/chezmoidotsh/arcane/wiki/Restaurer-Rhodes) : le guide d'ensemble de la reprise de `rhodes.akn`, dont cette étape fait
   partie.
-- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) : la restauration d'OpenBao, indépendante de celle-ci.
-- [DB-20260723-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : la mécanique
+- [Restaurer OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) : la restauration d'OpenBao, indépendante de celle-ci.
+- [DB-20260723-00](/chezmoidotsh/arcane/wiki/DB-20260723-00-Restaurer-CNPG-depuis-le-Stockage-Objet) : la mécanique
   de restauration CNPG utilisée à l'étape 2.
-- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Plan-de-Reprise-apres-Sinistre) : le plan global dans lequel s'inscrit ce guide.
+- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/Plan-de-Reprise-apres-Sinistre) : le plan global dans lequel s'inscrit ce guide.

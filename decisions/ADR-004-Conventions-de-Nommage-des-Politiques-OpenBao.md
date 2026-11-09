@@ -16,8 +16,8 @@ template-version: "2.0.0"
 ## Contexte et problème
 
 Après la mise en place de la topologie des montages de secrets OpenBao
-([ADR-002](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao)) et des conventions de nommage des chemins
-([ADR-003](/chezmoidotsh/arcane/wiki/decisions/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao)), il faut établir des conventions cohérentes de
+([ADR-002](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao)) et des conventions de nommage des chemins
+([ADR-003](/chezmoidotsh/arcane/wiki/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao)), il faut établir des conventions cohérentes de
 nommage et de périmètre pour les politiques. Sans conception standardisée des politiques, le contrôle d'accès devient
 incohérent, les frontières de sécurité se brouillent et la complexité opérationnelle augmente.
 
@@ -112,7 +112,7 @@ Le défi consiste à définir des conventions de politiques qui soient :
 > `catalog/pulumi/components/cluster-vault/src/index.ts` crée `${clusterName}-eso-policy` (vérifié aussi par
 > `cluster-vault.test.ts`) et nomme toute politique additionnelle `${clusterName}-${policyName}`. Les exemples
 > `amiya.akn-*` restent historiques : `projects/amiya.akn/` n'existe plus (cluster migré vers `rhodes.akn`, voir
-> [ADR-015](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi), Crossplane décommissionné) ; aucun `crossplane-policy` ni
+> [ADR-015](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi), Crossplane décommissionné) ; aucun `crossplane-policy` ni
 > `cert-renewal-policy` n'est défini dans `catalog/` ni `projects/` ; `rhodes.akn` crée `rhodes.akn-eso-policy` via
 > `ClusterVaultComponent` (`projects/rhodes.akn/src/infrastructure/pulumi/stack/vault.ts`). Le motif de chemin ESO
 > actuel dans le composant est `shared/+/third-parties/+/+/<cluster>` (montage en première position), différent de celui
@@ -281,11 +281,11 @@ Le défi consiste à définir des conventions de politiques qui soient :
 
 ## Pour aller plus loin
 
-- [ADR-002 : topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao) : montages et isolation sur
+- [ADR-002 : topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao) : montages et isolation sur
   lesquels reposent ces politiques
-- [ADR-003 : conventions de nommage des chemins OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) : motifs
+- [ADR-003 : conventions de nommage des chemins OpenBao](/chezmoidotsh/arcane/wiki/ADR-003-Conventions-de-Nommage-des-Chemins-OpenBao) : motifs
   de chemins utilisés dans les périmètres des politiques
-- [ADR-015 : migration de Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/decisions/ADR-015-Migrer-Crossplane-vers-Pulumi) : décommissionnement de
+- [ADR-015 : migration de Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi) : décommissionnement de
   Crossplane et d'`amiya.akn`
 - [Politiques OpenBao](https://openbao.org/docs/concepts/policies/) : documentation officielle
 

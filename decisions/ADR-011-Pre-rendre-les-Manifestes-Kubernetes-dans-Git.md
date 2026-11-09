@@ -303,13 +303,13 @@ projects/<cluster>/
 
 ## Pour aller plus loin
 
-- [ADR-001 Gestion centralisée des secrets](/chezmoidotsh/arcane/wiki/decisions/ADR-001-Gestion-Centralisee-des-Secrets) : la gestion centralisée des
+- [ADR-001 Gestion centralisée des secrets](/chezmoidotsh/arcane/wiki/ADR-001-Gestion-Centralisee-des-Secrets) : la gestion centralisée des
   secrets.
-- [ADR-002 Topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/decisions/ADR-002-Topologie-des-Secrets-OpenBao) : la topologie des secrets
+- [ADR-002 Topologie des secrets OpenBao](/chezmoidotsh/arcane/wiki/ADR-002-Topologie-des-Secrets-OpenBao) : la topologie des secrets
   OpenBao.
-- [ADR-007 Structure des projets et conventions de nommage](/chezmoidotsh/arcane/wiki/archives/ADR-007-Structure-des-Projets-et-Conventions-de-Nommage)
+- [ADR-007 Structure des projets et conventions de nommage](/chezmoidotsh/arcane/wiki/ADR-007-Structure-des-Projets-et-Conventions-de-Nommage)
   : l'organisation des projets, dont les répertoires `src/` et `dist/`.
-- [ADR-012 Remplacer Kyverno par OPA](/chezmoidotsh/arcane/wiki/decisions/ADR-012-Remplacer-Kyverno-par-OPA) : les politiques OPA exécutées sur les
+- [ADR-012 Remplacer Kyverno par OPA](/chezmoidotsh/arcane/wiki/ADR-012-Remplacer-Kyverno-par-OPA) : les politiques OPA exécutées sur les
   manifestes rendus de `dist/`.
 - NIST SP 800-218, Secure Software Development Framework (SSDF) : les pratiques SI.2 et SI.3 sur la vérification de
   l'intégrité des logiciels tiers.

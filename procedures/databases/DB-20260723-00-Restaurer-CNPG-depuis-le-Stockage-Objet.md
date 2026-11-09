@@ -4,8 +4,8 @@ Cette procédure amorce un `Cluster` CloudNative-PG à partir d'un backup exista
 `barman-cloud.cloudnative-pg.io`, soit pour recréer la même base logique sur un nouveau cluster Kubernetes (reprise
 après sinistre), soit pour ramener un cluster à son dernier backup sain. Elle est volontairement générique et
 indépendante de l'application : les procédures de reprise après sinistre
-d'[OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) et de
-[Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id) l'utilisent comme étape de restauration de la base
+d'[OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) et de
+[Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id) l'utilisent comme étape de restauration de la base
 au lieu de dupliquer la mécanique. Durée : de quelques minutes à plusieurs dizaines de minutes, selon la taille du base
 backup et le volume de WAL à rejouer.
 
@@ -38,7 +38,7 @@ Les accès suivants sont également nécessaires :
 - Accès `kubectl` au cluster cible, avec le droit de créer et modifier des ressources dans le namespace cible.
 - Opérateur CNPG et plugin `barman-cloud.cloudnative-pg.io` déjà installés sur le cluster cible (hors périmètre ici :
   cela fait partie du démarrage du cluster, par exemple
-  [OMNI-20260721-00](/chezmoidotsh/arcane/wiki/procedures/omni/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni)).
+  [OMNI-20260721-00](/chezmoidotsh/arcane/wiki/OMNI-20260721-00-Creer-un-Cluster-Talos-avec-Omni)).
 - Accès en lecture au bucket S3 de l'`ObjectStore` source (les identifiants viennent du secret `cnpg-backup-credentials`
   du namespace de l'application ; appliquer d'abord le dossier `sops/` de l'application s'il n'y est pas encore).
 
@@ -91,8 +91,8 @@ pour ses propres identifiants de backup : dépendance circulaire) l'obtient d'un
 cd projects/rhodes.akn/src/infrastructure/pulumi && pulumi up --refresh --parallel 15
 ```
 
-Les procédures de reprise après sinistre d'[OpenBao](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-OpenBao) et de
-[Pocket-Id](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Restaurer-Pocket-Id) sont toutes deux sur `rhodes.akn` et traitent ce
+Les procédures de reprise après sinistre d'[OpenBao](/chezmoidotsh/arcane/wiki/Restaurer-OpenBao) et de
+[Pocket-Id](/chezmoidotsh/arcane/wiki/Restaurer-Pocket-Id) sont toutes deux sur `rhodes.akn` et traitent ce
 point avant d'appeler cette procédure.
 
 ## Étape 2 — Lister le bucket et identifier le dernier backup
@@ -294,7 +294,7 @@ Cette procédure ne modifie jamais le backup S3, elle le lit seulement : réessa
   : la référence amont du mécanisme `bootstrap.recovery`.
 - [Documentation CNPG : backup et plugin barman-cloud](https://cloudnative-pg.io/documentation/current/backup/) :
   fonctionnement du plugin dont cette procédure restaure les backups.
-- [DB-20260530-00](/chezmoidotsh/arcane/wiki/procedures/databases/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein) : même extraction des
+- [DB-20260530-00](/chezmoidotsh/arcane/wiki/DB-20260530-00-Retablir-un-Cluster-CNPG-au-WAL-Plein) : même extraction des
   coordonnées S3, appliquée à un incident sur un cluster vivant plutôt qu'à une restauration complète.
 - [`@chezmoi.sh/pulumi-garage-cnpg-backup`](../../../catalog/pulumi/components/garage-cnpg-backup/README.md) : origine
   de `cnpg-backup-credentials` selon le cluster (Vault/ESO ou `Secret` Pulumi), référencée à l'étape 1.

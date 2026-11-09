@@ -26,67 +26,67 @@ Total : **10** post-mortems répartis en **9** familles.
 
 | Date       | Sévérité | Statut | Post-mortem                                                                                                                                                    |
 | ---------- | -------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-06-19 | Medium   | Open   | [ArgoCD inaccessible : nom d'hôte incompatible avec le wildcard de la Gateway Cilium](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-06-19-ArgoCD-Inaccessible-Wildcard-Cilium-Incoherent)   |
-| 2026-05-30 | High     | Open   | [Redis en ImagePullBackOff — index.json corrompu dans Zot et limitation de débit Docker Hub](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-ImagePullBackOff-Redis-Index-Zot-Corrompu) |
-| 2026-05-30 | Critical | Open   | [Saturation du PVC WAL de CNPG : immich et paperless-ngx indisponibles plus de 4 jours sur lungmen.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured)    |
-| 2026-05-25 | Medium   | Open   | [Échec d'authentification Vault du ClusterSecretStore de lungmen.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)          |
-| 2026-05-25 | High     | Open   | [Saturation du disque de Zot : ImagePullBackOff généralisé sur lungmen.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-25-Saturation-Disque-Zot-ImagePullBackOff)                     |
+| 2026-06-19 | Medium   | Open   | [ArgoCD inaccessible : nom d'hôte incompatible avec le wildcard de la Gateway Cilium](/chezmoidotsh/arcane/wiki/Incident-2026-06-19-ArgoCD-Inaccessible-Wildcard-Cilium-Incoherent)   |
+| 2026-05-30 | High     | Open   | [Redis en ImagePullBackOff — index.json corrompu dans Zot et limitation de débit Docker Hub](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-ImagePullBackOff-Redis-Index-Zot-Corrompu) |
+| 2026-05-30 | Critical | Open   | [Saturation du PVC WAL de CNPG : immich et paperless-ngx indisponibles plus de 4 jours sur lungmen.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured)    |
+| 2026-05-25 | Medium   | Open   | [Échec d'authentification Vault du ClusterSecretStore de lungmen.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)          |
+| 2026-05-25 | High     | Open   | [Saturation du disque de Zot : ImagePullBackOff généralisé sur lungmen.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-25-Saturation-Disque-Zot-ImagePullBackOff)                     |
 
 ### `bootstrap-coupling` : 2 incident(s)
 
 | Date       | Sévérité | Statut | Post-mortem                                                                                                                                                 |
 | ---------- | -------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-05-30 | Critical | Open   | [Saturation du PVC WAL de CNPG : immich et paperless-ngx indisponibles plus de 4 jours sur lungmen.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured) |
-| 2026-05-25 | Medium   | Open   | [Échec d'authentification Vault du ClusterSecretStore de lungmen.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)       |
+| 2026-05-30 | Critical | Open   | [Saturation du PVC WAL de CNPG : immich et paperless-ngx indisponibles plus de 4 jours sur lungmen.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-WAL-Plein-CNPG-Apps-Secured) |
+| 2026-05-25 | Medium   | Open   | [Échec d'authentification Vault du ClusterSecretStore de lungmen.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)       |
 
 ### `missing-pre-deploy-check` : 2 incident(s)
 
 | Date       | Sévérité | Statut | Post-mortem                                                                                                                                                                                                                          |
 | ---------- | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-06-19 | Medium   | Open   | [ArgoCD inaccessible : nom d'hôte incompatible avec le wildcard de la Gateway Cilium](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-06-19-ArgoCD-Inaccessible-Wildcard-Cilium-Incoherent)                                                                         |
-| 2026-05-26 | Low      | Open   | [Échec de la mise à jour Kubernetes 1.35 — le feature gate supprimé UserNamespacesPodSecurityStandards fait planter kube-apiserver et kubelet sur lungmen.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen) |
+| 2026-06-19 | Medium   | Open   | [ArgoCD inaccessible : nom d'hôte incompatible avec le wildcard de la Gateway Cilium](/chezmoidotsh/arcane/wiki/Incident-2026-06-19-ArgoCD-Inaccessible-Wildcard-Cilium-Incoherent)                                                                         |
+| 2026-05-26 | Low      | Open   | [Échec de la mise à jour Kubernetes 1.35 — le feature gate supprimé UserNamespacesPodSecurityStandards fait planter kube-apiserver et kubelet sur lungmen.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen) |
 
 ### `network-policy-incomplete` : 2 incident(s)
 
 | Date       | Sévérité | Statut | Post-mortem                                                                                                                                                                                                                          |
 | ---------- | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-05-31 | High     | Open   | [oci.chezmoi.sh inaccessible après la migration vers Cilium Gateway API — dérive de configuration de l'agent et mauvaise identité dans la NetworkPolicy](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-31-Derive-Agent-Cilium-Gateway-API-NetworkPolicy-Amiya) |
-| 2026-05-30 | Medium   | Open   | [PushSecrets 504 des bases de données de lungmen.akn — NetworkPolicy du namespace vault](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-PushSecrets-504-Vault-NetworkPolicy-Lungmen)                                                                         |
+| 2026-05-31 | High     | Open   | [oci.chezmoi.sh inaccessible après la migration vers Cilium Gateway API — dérive de configuration de l'agent et mauvaise identité dans la NetworkPolicy](/chezmoidotsh/arcane/wiki/Incident-2026-05-31-Derive-Agent-Cilium-Gateway-API-NetworkPolicy-Amiya) |
+| 2026-05-30 | Medium   | Open   | [PushSecrets 504 des bases de données de lungmen.akn — NetworkPolicy du namespace vault](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-PushSecrets-504-Vault-NetworkPolicy-Lungmen)                                                                         |
 
 ### `state-drift` : 2 incident(s)
 
 | Date       | Sévérité | Statut | Post-mortem                                                                                                                                                                                                                          |
 | ---------- | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-05-31 | High     | Open   | [oci.chezmoi.sh inaccessible après la migration vers Cilium Gateway API — dérive de configuration de l'agent et mauvaise identité dans la NetworkPolicy](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-31-Derive-Agent-Cilium-Gateway-API-NetworkPolicy-Amiya) |
-| 2026-05-25 | Medium   | Open   | [Échec d'authentification Vault du ClusterSecretStore de lungmen.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)                                                                                |
+| 2026-05-31 | High     | Open   | [oci.chezmoi.sh inaccessible après la migration vers Cilium Gateway API — dérive de configuration de l'agent et mauvaise identité dans la NetworkPolicy](/chezmoidotsh/arcane/wiki/Incident-2026-05-31-Derive-Agent-Cilium-Gateway-API-NetworkPolicy-Amiya) |
+| 2026-05-25 | Medium   | Open   | [Échec d'authentification Vault du ClusterSecretStore de lungmen.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-25-Echec-Authentification-Vault-ClusterSecretStore-Lungmen)                                                                                |
 
 ### `upstream-regression` : 2 incident(s)
 
 | Date       | Sévérité | Statut | Post-mortem                                                                                                                                                    |
 | ---------- | -------- | ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2026-05-30 | High     | Open   | [Redis en ImagePullBackOff — index.json corrompu dans Zot et limitation de débit Docker Hub](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-30-ImagePullBackOff-Redis-Index-Zot-Corrompu) |
-| 2026-05-27 | Medium   | Open   | [Échec de la mise à jour Cilium 1.19 — nœud amiya.akn injoignable](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-27-Echec-Mise-a-Jour-Cilium-1-19)                                       |
+| 2026-05-30 | High     | Open   | [Redis en ImagePullBackOff — index.json corrompu dans Zot et limitation de débit Docker Hub](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-ImagePullBackOff-Redis-Index-Zot-Corrompu) |
+| 2026-05-27 | Medium   | Open   | [Échec de la mise à jour Cilium 1.19 — nœud amiya.akn injoignable](/chezmoidotsh/arcane/wiki/Incident-2026-05-27-Echec-Mise-a-Jour-Cilium-1-19)                                       |
 
 ### `dependency-cycle` : 1 incident(s)
 
 | Date       | Sévérité | Statut | Post-mortem                                                                                                                                                                                            |
 | ---------- | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-05-26 | Critical | Open   | [Politique de réécriture d'images Kyverno → dépendance circulaire Zot/Longhorn — ImagePullBackOff sur tout le cluster amiya.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya) |
+| 2026-05-26 | Critical | Open   | [Politique de réécriture d'images Kyverno → dépendance circulaire Zot/Longhorn — ImagePullBackOff sur tout le cluster amiya.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya) |
 
 ### `merge-vs-replace` : 1 incident(s)
 
 | Date       | Sévérité | Statut | Post-mortem                                                                                                                                                                                                                          |
 | ---------- | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-05-26 | Low      | Open   | [Échec de la mise à jour Kubernetes 1.35 — le feature gate supprimé UserNamespacesPodSecurityStandards fait planter kube-apiserver et kubelet sur lungmen.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen) |
+| 2026-05-26 | Low      | Open   | [Échec de la mise à jour Kubernetes 1.35 — le feature gate supprimé UserNamespacesPodSecurityStandards fait planter kube-apiserver et kubelet sur lungmen.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-Feature-Gate-Supprime-Kubernetes-1-35-Lungmen) |
 
 ### `policy-scope-too-broad` : 1 incident(s)
 
 | Date       | Sévérité | Statut | Post-mortem                                                                                                                                                                                            |
 | ---------- | -------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 2026-05-26 | Critical | Open   | [Politique de réécriture d'images Kyverno → dépendance circulaire Zot/Longhorn — ImagePullBackOff sur tout le cluster amiya.akn](/chezmoidotsh/arcane/wiki/incidents/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya) |
+| 2026-05-26 | Critical | Open   | [Politique de réécriture d'images Kyverno → dépendance circulaire Zot/Longhorn — ImagePullBackOff sur tout le cluster amiya.akn](/chezmoidotsh/arcane/wiki/Incident-2026-05-26-ImagePullBackOff-Circulaire-Kyverno-Zot-Amiya) |
 
 ## Pour aller plus loin
 
 - [README des incidents](https://github.com/chezmoidotsh/arcane/blob/main/docs/incidents/README.md) : à quoi servent les post-mortems, comment les retrouver et la liste chronologique.
-- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/plan-de-reprise/brouillon/Plan-de-Reprise-apres-Sinistre) : l'ordre de
+- [Plan de reprise après sinistre](/chezmoidotsh/arcane/wiki/Plan-de-Reprise-apres-Sinistre) : l'ordre de
   reconstruction de la flotte.
