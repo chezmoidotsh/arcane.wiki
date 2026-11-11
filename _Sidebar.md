@@ -66,6 +66,7 @@
 - [ADR-015 Migrer Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi)
 - [ADR-016 NixOS plutôt qu'Ansible pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz)
 - [ADR-017 Conserver une phrase secrète Pulumi par projet](/chezmoidotsh/arcane/wiki/ADR-017-Conserver-une-Phrase-Secrete-Pulumi-par-Projet-et-Interdire-le-Partage-par-StackReference)
+- [ADR-018 OTLP comme protocole d'ingestion unique](/chezmoidotsh/arcane/wiki/ADR-018-OTLP-comme-Protocole-d-Ingestion-Unique-pour-l-Appliance-d-Observabilite)
 
 ### Expérimentations
 
