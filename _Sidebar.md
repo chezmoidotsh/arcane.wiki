@@ -48,6 +48,7 @@
 - [ImagePullBackOff de Redis : index Zot corrompu](/chezmoidotsh/arcane/wiki/Incident-2026-05-30-ImagePullBackOff-Redis-Index-Zot-Corrompu)
 - [Dérive de l'agent Cilium et de la Gateway API sur Amiya](/chezmoidotsh/arcane/wiki/Incident-2026-05-31-Derive-Agent-Cilium-Gateway-API-NetworkPolicy-Amiya)
 - [ArgoCD inaccessible : wildcard Cilium incohérent](/chezmoidotsh/arcane/wiki/Incident-2026-06-19-ArgoCD-Inaccessible-Wildcard-Cilium-Incoherent)
+- [WAL plein de la base Grafana : Secret de sauvegarde manquant](/chezmoidotsh/arcane/wiki/Incident-2026-11-12-WAL-Plein-CNPG-Grafana-Secret-Manquant)
 
 ### Décisions d'Architecture
 
