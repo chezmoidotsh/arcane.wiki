@@ -49,6 +49,7 @@
 - [Dérive de l'agent Cilium et de la Gateway API sur Amiya](/chezmoidotsh/arcane/wiki/Incident-2026-05-31-Derive-Agent-Cilium-Gateway-API-NetworkPolicy-Amiya)
 - [ArgoCD inaccessible : wildcard Cilium incohérent](/chezmoidotsh/arcane/wiki/Incident-2026-06-19-ArgoCD-Inaccessible-Wildcard-Cilium-Incoherent)
 - [WAL plein de la base Grafana : Secret de sauvegarde manquant](/chezmoidotsh/arcane/wiki/Incident-2026-11-12-WAL-Plein-CNPG-Grafana-Secret-Manquant)
+- [Disque plein sur apps-secured : réplique bloquée et table n8n gonflée](/chezmoidotsh/arcane/wiki/Incident-2026-11-14-Disque-Plein-CNPG-Apps-Secured-Replique-Bloquee)
 
 ### Décisions d'Architecture
 
