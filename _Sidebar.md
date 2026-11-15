@@ -35,6 +35,8 @@
 - [Passerelles et DNS](/chezmoidotsh/arcane/wiki/Passerelles-et-DNS-Reference)
 - [Renovate](/chezmoidotsh/arcane/wiki/Renovate-Reference)
 - [Infrastructure manuelle](/chezmoidotsh/arcane/wiki/Infrastructure-Manuelle-Reference)
+- [Architecture du dépôt](/chezmoidotsh/arcane/wiki/Architecture-du-Depot-Reference)
+- [Nommage des machines](/chezmoidotsh/arcane/wiki/Nommage-des-Machines-Reference)
 
 ### Post-mortems
 
@@ -71,6 +73,8 @@
 - [ADR-018 OTLP comme protocole d'ingestion unique](/chezmoidotsh/arcane/wiki/ADR-018-OTLP-comme-Protocole-d-Ingestion-Unique-pour-l-Appliance-d-Observabilite)
 - [ADR-019 ToolHive pour gérer les serveurs MCP](/chezmoidotsh/arcane/wiki/ADR-019-ToolHive-pour-Gerer-les-Serveurs-MCP)
 - [ADR-020 Parser les logs des pods dans l'agent OpenTelemetry](/chezmoidotsh/arcane/wiki/ADR-020-Parser-les-Logs-des-Pods-dans-l-Agent-OpenTelemetry-avec-une-Bibliotheque-de-Components-Kustomize)
+- [ADR-021 Passer d'une vue projet à une vue flotte](/chezmoidotsh/arcane/wiki/ADR-021-Passer-d-une-Vue-Projet-a-une-Vue-Flotte)
+- [ADR-022 Héberger l'appliance d'observabilité sur un Mac Studio dédié](/chezmoidotsh/arcane/wiki/ADR-022-Heberger-l-Appliance-d-Observabilite-sur-un-Mac-Studio-Dedie)
 
 ### Expérimentations
 
@@ -79,6 +83,11 @@
 - [Sauvegarde de PVC avec Velero](/chezmoidotsh/arcane/wiki/Experimentation-2026-08-03-Sauvegarde-de-PVC-avec-Velero)
 - [Propriétés des applications ArgoCD](/chezmoidotsh/arcane/wiki/Experimentation-2025-01-10-Proprietes-des-Applications-ArgoCD)
 - [ArgoCD en Zero Trust avec Tailscale](/chezmoidotsh/arcane/wiki/Experimentation-2025-03-12-ArgoCD-Zero-Trust-avec-Tailscale)
+
+### Migrations
+
+- [Migrer vers la flotte](/chezmoidotsh/arcane/wiki/MIGR-20261114-00-Migrer-vers-la-Flotte)
+- [Migrer l'observabilité vers le Mac Studio](/chezmoidotsh/arcane/wiki/MIGR-20261115-00-Migrer-l-Observabilite-vers-le-Mac-Studio)
 
 ### Archives
 
