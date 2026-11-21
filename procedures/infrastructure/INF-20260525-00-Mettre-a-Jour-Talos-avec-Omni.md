@@ -253,7 +253,7 @@ les workloads tournent longtemps sur la nouvelle version, moins le retour est s�
 
 ## Pour aller plus loin
 
-- [Règle REL001](https://github.com/chezmoidotsh/arcane/blob/main/catalog/opa/rules/REL001-single-instance-cnpg-disable-pdb.md) : la règle OPA qui impose
+- [Règle REL001](https://github.com/chezmoidotsh/arcane/blob/main/policies/opa/rules/REL001-single-instance-cnpg-disable-pdb.md) : la règle OPA qui impose
   `enablePDB: false` aux clusters CNPG mono-instance.
 - [Mettre à jour Kubernetes avec Omni](/chezmoidotsh/arcane/wiki/INF-20260525-01-Mettre-a-Jour-Kubernetes-avec-Omni) : la mise à jour de
   Kubernetes, à coordonner avec celle de Talos.
