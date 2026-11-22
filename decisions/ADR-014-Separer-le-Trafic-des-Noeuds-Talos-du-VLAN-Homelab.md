@@ -379,7 +379,7 @@ d'administration des nœuds au VLAN 5.
   de suivi.
 - [#1032 Documenter la topologie réseau du homelab](https://github.com/chezmoidotsh/arcane/issues/1032) : l'issue
   bloquante.
-- [Implémentation Pulumi](https://github.com/chezmoidotsh/arcane/blob/main/projects/chezmoi.sh/src/infrastructure/pulumi/stack/proxmox/sdn.ts) : la zone, le VNet
+- [Implémentation Pulumi](https://github.com/chezmoidotsh/arcane/blob/main/fleet/hosts/core.pve-01/pulumi/stack/network/sdn.ts) : la zone, le VNet
   et le sous-réseau du SDN.
 - [IPAM](/chezmoidotsh/arcane/wiki/IPAM-Reference) : le plan d'adressage (VLAN, pools LB Cilium, `talosnet`, CIDR Kubernetes).
 - [Référence réseau](/chezmoidotsh/arcane/wiki/Reseau-Reference) : la topologie réseau du homelab.
