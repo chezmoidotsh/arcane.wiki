@@ -57,5 +57,5 @@ Le texte d'origine, en anglais, est figé à
 - [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : le guide courant d'installation et de réinstallation.
 - [ADR-016 NixOS plutôt qu'Ansible pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : la
   décision qui a motivé la migration.
-- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton) : le modèle NixOS + `nixos-anywhere` suivi par la
+- [Initialiser Exusiai](/chezmoidotsh/arcane/wiki/Initialiser-Exusiai) : le modèle NixOS + `nixos-anywhere` suivi par la
   migration.

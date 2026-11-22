@@ -171,7 +171,7 @@ Pangolin et les conteneurs Docker restent, et la décision de l'ADR-008 contre K
   NixOS.
 - [Archive : migration de Kazimierz vers NixOS](/chezmoidotsh/arcane/wiki/Migration-de-Kazimierz-vers-NixOS) : le compte rendu de
   la bascule d'Ansible vers NixOS.
-- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton) : l'hôte OCI dont le modèle NixOS a été repris.
+- [Initialiser Exusiai](/chezmoidotsh/arcane/wiki/Initialiser-Exusiai) : l'hôte OCI dont le modèle NixOS a été repris.
 - [Notes de session de la tentative antérieure](https://github.com/chezmoidotsh/arcane/blob/main/.agents/sessions/20260801-kazimierz-nixos-vs-ansible.md) : la
   première tentative NixOS, abandonnée le 2026-08-01.
 - [nixos-anywhere](https://github.com/nix-community/nixos-anywhere) et [sops-nix](https://github.com/Mic92/sops-nix) :

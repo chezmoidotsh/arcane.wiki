@@ -12,7 +12,7 @@
 - [Désactiver le suivi de connexion des pools LB](/chezmoidotsh/arcane/wiki/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB)
 - [Initialiser Lungmen](/chezmoidotsh/arcane/wiki/Initialiser-Lungmen)
 - [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz)
-- [Initialiser Rimbilliton](/chezmoidotsh/arcane/wiki/Initialiser-Rimbilliton)
+- [Initialiser Exusiai](/chezmoidotsh/arcane/wiki/Initialiser-Exusiai)
 
 ### Reprendre après une panne
 
