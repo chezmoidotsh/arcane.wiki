@@ -41,7 +41,7 @@ macOS, clé d'authentification Tailscale à usage unique.
 
 La migration est terminée et le code Ansible qu'elle mentionnait a été retiré de l'arbre (le dossier
 `src/infrastructure/ansible/` n'existe plus dans `projects/kazimierz.akn/`). Le guide courant pour une (ré)installation
-est [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz). La décision est portée par
+est [Initialiser Horn](/chezmoidotsh/arcane/wiki/Initialiser-Horn). La décision est portée par
 l'[ADR-016](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz), qui remplace le choix de gestion de
 configuration de l'ADR-008.
 
@@ -54,7 +54,7 @@ Le texte d'origine, en anglais, est figé à
 
 ## Pour aller plus loin
 
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : le guide courant d'installation et de réinstallation.
+- [Initialiser Horn](/chezmoidotsh/arcane/wiki/Initialiser-Horn) : le guide courant d'installation et de réinstallation.
 - [ADR-016 NixOS plutôt qu'Ansible pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : la
   décision qui a motivé la migration.
 - [Initialiser Exusiai](/chezmoidotsh/arcane/wiki/Initialiser-Exusiai) : le modèle NixOS + `nixos-anywhere` suivi par la

@@ -45,6 +45,6 @@ Le texte d'origine, en anglais, est figé à
 
 ## Pour aller plus loin
 
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : la mise en place actuelle de `kazimierz.akn`.
+- [Initialiser Horn](/chezmoidotsh/arcane/wiki/Initialiser-Horn) : la mise en place actuelle de `kazimierz.akn`.
 - [ADR-016 Kazimierz NixOS plutôt qu'Ansible](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : la
   décision qui a remplacé la configuration Ansible.

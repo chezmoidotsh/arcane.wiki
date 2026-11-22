@@ -16,7 +16,7 @@ documentation du dépôt. Il fait foi, se lit directement dans Git et est reflé
 | [Provisionner le SDN Proxmox](/chezmoidotsh/arcane/wiki/INF-20260627-00-Provisionner-le-SDN-Proxmox)                                       | Réseau défini par logiciel des clusters Talos                                     |
 | [Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources) | Backend d'état Pulumi et import de ressources existantes                          |
 | [Initialiser Lungmen](/chezmoidotsh/arcane/wiki/Initialiser-Lungmen)                                                                                          | Création, configuration et amorçage du cluster des applications domestiques       |
-| [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz)                                                                                      | Création et installation de la passerelle d'accès public (Gateway)                |
+| [Initialiser Horn](/chezmoidotsh/arcane/wiki/Initialiser-Horn)                                                                                                | Création et installation de la passerelle d'accès public (Gateway)                |
 | [Initialiser Exusiai](/chezmoidotsh/arcane/wiki/Initialiser-Exusiai)                                                                                          | Création et installation du serveur Pelican (gaming)                              |
 
 ## Reprendre après une panne

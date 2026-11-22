@@ -167,7 +167,7 @@ Pangolin et les conteneurs Docker restent, et la décision de l'ADR-008 contre K
   décision supplantée en partie, sur la gestion de configuration.
 - [ADR-001 Gestion centralisée des secrets](/chezmoidotsh/arcane/wiki/ADR-001-Gestion-Centralisee-des-Secrets) : le cadre des secrets (SOPS +
   age pour ceux qui vivent dans Git).
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : la procédure d'installation et de mise à jour sous
+- [Initialiser Horn](/chezmoidotsh/arcane/wiki/Initialiser-Horn) : la procédure d'installation et de mise à jour sous
   NixOS.
 - [Archive : migration de Kazimierz vers NixOS](/chezmoidotsh/arcane/wiki/Migration-de-Kazimierz-vers-NixOS) : le compte rendu de
   la bascule d'Ansible vers NixOS.

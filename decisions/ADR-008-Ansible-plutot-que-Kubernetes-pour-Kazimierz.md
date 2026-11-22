@@ -447,7 +447,7 @@ le retour arrière est complexe. À réexaminer une fois les instances supervis�
 
 - [ADR-016 NixOS plutôt qu'Ansible pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz) : l'ADR qui
   supplante le choix de gestion de configuration de cette décision.
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz) : la mise en place actuelle du serveur, sous NixOS.
+- [Initialiser Horn](/chezmoidotsh/arcane/wiki/Initialiser-Horn) : la mise en place actuelle du serveur, sous NixOS.
 - [Initialiser Exusiai](/chezmoidotsh/arcane/wiki/Initialiser-Exusiai) : l'hôte OCI de référence dont le modèle NixOS a été
   repris.
 - [Archive : migration de Kazimierz vers NixOS](/chezmoidotsh/arcane/wiki/Migration-de-Kazimierz-vers-NixOS) : le compte rendu de

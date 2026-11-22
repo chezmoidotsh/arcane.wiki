@@ -11,7 +11,7 @@
 - [Gérer l'état Pulumi et importer des ressources](/chezmoidotsh/arcane/wiki/INF-20260705-00-Gerer-l-Etat-Pulumi-et-Importer-des-Ressources)
 - [Désactiver le suivi de connexion des pools LB](/chezmoidotsh/arcane/wiki/INF-20260730-00-Desactiver-le-Suivi-de-Connexion-des-Pools-LB)
 - [Initialiser Lungmen](/chezmoidotsh/arcane/wiki/Initialiser-Lungmen)
-- [Initialiser Kazimierz](/chezmoidotsh/arcane/wiki/Initialiser-Kazimierz)
+- [Initialiser Horn](/chezmoidotsh/arcane/wiki/Initialiser-Horn)
 - [Initialiser Exusiai](/chezmoidotsh/arcane/wiki/Initialiser-Exusiai)
 
 ### Reprendre après une panne
