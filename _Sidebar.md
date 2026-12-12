@@ -69,7 +69,6 @@
 - [ADR-014 Séparer le trafic des nœuds Talos du VLAN Homelab](/chezmoidotsh/arcane/wiki/ADR-014-Separer-le-Trafic-des-Noeuds-Talos-du-VLAN-Homelab)
 - [ADR-015 Migrer Crossplane vers Pulumi](/chezmoidotsh/arcane/wiki/ADR-015-Migrer-Crossplane-vers-Pulumi)
 - [ADR-016 NixOS plutôt qu'Ansible pour Kazimierz](/chezmoidotsh/arcane/wiki/ADR-016-NixOS-plutot-qu-Ansible-pour-Kazimierz)
-- [ADR-017 Conserver une phrase secrète Pulumi par projet](/chezmoidotsh/arcane/wiki/ADR-017-Conserver-une-Phrase-Secrete-Pulumi-par-Projet-et-Interdire-le-Partage-par-StackReference)
 - [ADR-018 OTLP comme protocole d'ingestion unique](/chezmoidotsh/arcane/wiki/ADR-018-OTLP-comme-Protocole-d-Ingestion-Unique-pour-l-Appliance-d-Observabilite)
 - [ADR-019 ToolHive pour gérer les serveurs MCP](/chezmoidotsh/arcane/wiki/ADR-019-ToolHive-pour-Gerer-les-Serveurs-MCP)
 - [ADR-020 Parser les logs des pods dans l'agent OpenTelemetry](/chezmoidotsh/arcane/wiki/ADR-020-Parser-les-Logs-des-Pods-dans-l-Agent-OpenTelemetry-avec-une-Bibliotheque-de-Components-Kustomize)
@@ -91,6 +90,7 @@
 
 ### Archives
 
+- [ADR-017 Conserver une phrase secrète Pulumi par projet](/chezmoidotsh/arcane/wiki/ADR-017-Conserver-une-Phrase-Secrete-Pulumi-par-Projet-et-Interdire-le-Partage-par-StackReference)
 - [ADR-007 Structure des projets et conventions de nommage](/chezmoidotsh/arcane/wiki/ADR-007-Structure-des-Projets-et-Conventions-de-Nommage)
 
 - [Migrer Amiya vers Rhodes](/chezmoidotsh/arcane/wiki/MIGR-20260729-00-Migrer-Amiya-vers-Rhodes)
