@@ -37,6 +37,7 @@
 - [Infrastructure manuelle](/chezmoidotsh/arcane/wiki/Infrastructure-Manuelle-Reference)
 - [Architecture du dépôt](/chezmoidotsh/arcane/wiki/Architecture-du-Depot-Reference)
 - [Nommage des machines](/chezmoidotsh/arcane/wiki/Nommage-des-Machines-Reference)
+- [Structure Pulumi de la fleet](/chezmoidotsh/arcane/wiki/Structure-Pulumi-Fleet-Reference)
 
 ### Post-mortems
 
